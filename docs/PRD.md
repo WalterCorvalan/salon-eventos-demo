@@ -29,11 +29,12 @@
 - **Plan de pagos:** seña + N cuotas (informativo).
 - **3 temas:** claro (quinta), oscuro (party hall), elegante (casamientos).
 - **Franja "Demo · tu marca acá":** se apaga con un ajuste.
+- **Panel del dueño (`admin.html`, chico):** inicio con próximo evento y números del año; historial de eventos (fecha, tipo, invitados, total, cobrado, estado; señado/confirmado bloquea la fecha en la web); precios de cada espacio y de cada opción; agregar, editar, ocultar o borrar opciones y categorías (tarjetas nuevas del cotizador); cambiar portada, galería y fotos de cada espacio. Fase 1: se guarda en el navegador. Fase 2: base de datos y login (`docs/PANEL-FASE-2.md`).
 
 ## 06 Fuera de alcance (por ahora)
 - Bot de WhatsApp y CRM de consultas (módulo pago futuro).
 - Fechas ocupadas desde Google Sheets o el panel central (hoy se cargan en `config.js`).
-- Panel para que el dueño edite precios solo.
+- Panel con usuario y contraseña, guardado en la nube (fase 2).
 - Login de clientes, reservas confirmadas automáticamente.
 
 ## 07 Modelo de negocio

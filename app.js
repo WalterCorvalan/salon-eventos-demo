@@ -191,6 +191,7 @@
           .join("") +
         "</span>";
     }
+    if (d.verPanel !== false) html += '<a class="demo-panel" href="admin.html">Ver el panel del dueño</a>';
     if (d.whatsappVendedor) {
       html += '<a class="demo-cta" target="_blank" rel="noopener" href="' + esc(linkWa(d.whatsappVendedor, "Hola! Vi la demo de la web para salones de eventos y la quiero para mi salón.")) + '">Lo quiero para mi salón</a>';
     }

@@ -10,7 +10,7 @@ Web lista para cualquier salón de fiestas, quinta o party hall, con **cotizador
 
 ```bash
 npx serve .          # abre http://localhost:3000
-npm test             # 20 tests del cotizador y del cobro de la seña
+npm test             # tests del cotizador, del cobro de la seña y del panel
 ```
 La seña necesita la función de Netlify: `npx netlify dev`. Sin `MP_ACCESS_TOKEN` la página muestra "Modo demo" en lugar de abrir Mercado Pago.
 
@@ -45,6 +45,9 @@ Demo en vivo: Worker `salon-eventos` (https://salon-eventos.waltercorvalan505.wo
 6. **Netlify**: crear el sitio, cargar `MP_ACCESS_TOKEN` del salón y conectar su dominio.
 7. **Probar**: armar un presupuesto, enviarlo por WhatsApp, y hacer una seña de prueba.
 8. Registrar en el panel: abono mensual, fecha de alta, dominio y vencimiento.
+
+## Panel del dueño
+`admin.html` (en la demo: "Ver el panel del dueño" en la franja de arriba). Inicio con el próximo evento y números del año, historial de eventos, precios y opciones del cotizador (agregar tarjetas nuevas, ocultar, borrar) y fotos de la web. Hoy guarda en el navegador del dueño; la fase 2 (base de datos + login) está en `docs/PANEL-FASE-2.md`.
 
 ## Mantenimiento
 - Nueva fecha reservada → agregarla en `fechasOcupadas` y hacer push (Netlify publica solo).

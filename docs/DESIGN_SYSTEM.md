@@ -53,6 +53,15 @@ Las fotos de la demo son reales, con licencia libre (CC0 o Unsplash): ver `img/d
 ## 08 Pantallas
 - Celular: < 640px · Tablet: 640–1024px · Escritorio: > 1024px (resumen pasa a columna lateral fija).
 
+## 09 Panel del dueño (`admin.css`)
+- Siempre claro. Tokens propios `--p-*`: fondo #F5F4F1, superficie #FFFFFF, suave #F0EEE9, borde #E7E4DD, texto #1C1A17, apagado #6F6B63, tenue #9B968C; estados ok #2F7A4A, aviso #A8691B, error #C2412D, info #3B5F9A (siempre con texto, nunca solo color).
+- `--p-marca` y `--p-acento` = `primario` y `acento` del salón (se pisan con `marca.colores`).
+- Bricolage Grotesque (títulos y montos) + Manrope. Tarjetas blancas de 20px con sombra suave.
+- Escritorio: menú lateral blanco con baldosas; celular: barra flotante abajo con 4 secciones.
+- Íconos a dos tonos en baldosas con degradé (marca / acento) o suaves; nunca de línea sueltos.
+- Editar = hoja lateral en compu, hoja desde abajo en celular. Cada cambio muestra aviso con "Deshacer" (sin confirm/alert).
+- Gráfico "Eventos por mes": realizados en `--p-marca` lisos, reservados en `--p-acento` rayados (se distinguen sin color), leyenda y texto al pasar.
+
 ## Reglas
 - Nunca usar colores fuera de los tokens.
 - Primero celular.
