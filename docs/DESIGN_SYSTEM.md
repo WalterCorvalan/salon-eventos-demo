@@ -54,13 +54,14 @@ Las fotos de la demo son reales, con licencia libre (CC0 o Unsplash): ver `img/d
 - Celular: < 640px · Tablet: 640–1024px · Escritorio: > 1024px (resumen pasa a columna lateral fija).
 
 ## 09 Panel del dueño (`admin.css`)
-- Siempre claro. Tokens propios `--p-*`: fondo #F5F4F1, superficie #FFFFFF, suave #F0EEE9, borde #E7E4DD, texto #1C1A17, apagado #6F6B63, tenue #9B968C; estados ok #2F7A4A, aviso #A8691B, error #C2412D, info #3B5F9A (siempre con texto, nunca solo color).
-- `--p-marca` y `--p-acento` = `primario` y `acento` del salón (se pisan con `marca.colores`).
+- Contenido claro sobre fondo #F4F4F2; tokens propios `--p-*` (superficie #FFFFFF, suave #EFEEEB, borde #E5E3DF, texto #1C1A17, apagado #6F6B63, tenue #9B968C; estados ok #2F7A4A, aviso #A8691B, error #C2412D, info #3B5F9A, siempre con texto).
+- Identidad propia, distinta de Mangos (Walter, 29/11): color principal = **acento del salón** (`--p-marca`, terracota #B65A33; se pisa con `marca.colores.acento`), segundo tono champagne `--p-acento` #B8893F, y **tinta** `--p-tinta` #18150F para el menú lateral, la barra de abajo del celular y las barras de "realizados". Nada de verde de fondo.
+- Tarjeta "Próximo evento": **foto del espacio** con degradé oscuro, marco fino dorado y etiqueta champagne "En N días".
 - Bricolage Grotesque (títulos y montos) + Manrope. Tarjetas blancas de 20px con sombra suave.
-- Escritorio: menú lateral blanco con baldosas; celular: barra flotante abajo con 4 secciones.
-- Íconos a dos tonos en baldosas con degradé (marca / acento) o suaves; nunca de línea sueltos.
+- Escritorio: menú lateral oscuro con baldosas; celular: barra flotante oscura abajo con 4 secciones (la activa en terracota).
+- Íconos a dos tonos en baldosas con degradé (terracota / champagne) o suaves; nunca de línea sueltos.
 - Editar = hoja lateral en compu, hoja desde abajo en celular. Cada cambio muestra aviso con "Deshacer" (sin confirm/alert).
-- Gráfico "Eventos por mes": realizados en `--p-marca` lisos, reservados en `--p-acento` rayados (se distinguen sin color), leyenda y texto al pasar.
+- Gráfico "Eventos por mes": realizados en `--p-tinta` lisos, reservados en `--p-marca` rayados (se distinguen sin color), leyenda y texto al pasar.
 
 ## Reglas
 - Nunca usar colores fuera de los tokens.

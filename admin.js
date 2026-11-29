@@ -125,6 +125,14 @@
     var t = Q.buscarTurno(espacio(espId), turnoId);
     return t ? t.nombre : "";
   }
+  function fotoEspacio(id) {
+    var i = C.espacios.findIndex(function (e) { return e.id === id; });
+    var f = i !== -1 && estado.espacios[i] ? estado.espacios[i].fotos[0] : "";
+    return f || estado.hero || "";
+  }
+  function cssUrl(src) {
+    return esc(String(src || "").replace(/['\\()\s]/g, function (c) { return "%" + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0"); }));
+  }
   function tipoEvento(id) {
     return P.TIPOS_EVENTO.filter(function (t) {
       return t.id === id;
@@ -153,8 +161,8 @@
     var m = C.marca;
     document.title = "Panel · " + m.nombre;
     var colores = m.colores || {};
-    if (colores.primario) document.documentElement.style.setProperty("--p-marca", colores.primario);
-    if (colores.acento) document.documentElement.style.setProperty("--p-acento", colores.acento);
+    // El panel usa el acento del salón como color principal (el verde queda para la web)
+    if (colores.acento) document.documentElement.style.setProperty("--p-marca", colores.acento);
     var logo = m.logo ? '<img src="' + esc(m.logo) + '" alt="">' : ico(m.logoEmoji || "sparkles");
     $("pnl-marca").innerHTML =
       '<span class="pnl-logo">' + logo + '</span><span class="pnl-marca-txt"><strong>' + esc(m.nombre) + "</strong><small>Panel del salón</small></span>";
@@ -252,7 +260,7 @@
     if (p) {
       var saldo = Math.max(0, (p.total || 0) - (p.sena || 0));
       html +=
-        '<article class="pnl-proximo" data-evento="' + esc(p.id) + '" tabindex="0" role="button" aria-label="Abrir ' + esc(p.nombre) + '">' +
+        '<article class="pnl-proximo" style="--foto:url(\'' + cssUrl(fotoEspacio(p.espacio)) + '\')" data-evento="' + esc(p.id) + '" tabindex="0" role="button" aria-label="Abrir ' + esc(p.nombre) + '">' +
         '<div class="pnl-proximo-cab"><span class="pnl-sobre-claro">' + ico("calendar-check") + "Próximo evento</span><span class=\"pnl-proximo-faltan\">" + esc(textoFaltan(p.fecha)) + "</span></div>" +
         "<h2>" + esc(p.nombre) + "</h2>" +
         '<p class="pnl-proximo-fecha">' + esc(fechaLarga(p.fecha)) + " · " + esc(espacio(p.espacio).nombre) + " · " + esc(turnoNombre(p.espacio, p.turno)) + "</p>" +
@@ -263,7 +271,7 @@
         "</div></article>";
     } else {
       html +=
-        '<article class="pnl-proximo vacio"><span class="pnl-sobre-claro">' + ico("calendar-check") + "Próximo evento</span><h2>No hay fechas reservadas</h2>" +
+        '<article class="pnl-proximo vacio" style="--foto:url(\'' + cssUrl(estado.hero) + '\')"><span class="pnl-sobre-claro">' + ico("calendar-check") + "Próximo evento</span><h2>No hay fechas reservadas</h2>" +
         '<p class="pnl-proximo-fecha">Cuando un cliente señe, cargalo acá y la fecha se bloquea sola en tu web.</p>' +
         '<button type="button" class="pnl-btn claro" data-accion="nuevo-evento">' + ico("plus") + "Cargar un evento</button></article>";
     }
