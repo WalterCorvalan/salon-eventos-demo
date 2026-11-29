@@ -5,18 +5,28 @@
    ══════════════════════════════════════════════════════════════ */
 :root,
 [data-tema="claro"] {
-  --fondo: #f7f3ec;
-  --superficie: #ffffff;
-  --suave-fondo: #efe8dc;
-  --texto: #1c1a17;
-  --apagado: #6b645a;
-  --primario: #1f3d2b;
-  --acento: #c8643b;
+  --fondo: #fbf4ea;
+  --superficie: #fffdf9;
+  --suave-fondo: #f6e8da;
+  --texto: #2b201d;
+  --apagado: #75655c;
+  --primario: #7a2e45; /* vino / frambuesa */
+  --acento: #cf6a3f; /* terracota */
   --acento-texto: #ffffff;
-  --borde: #e4dccd;
-  --tinta: #161512; /* fondos oscuros: barra del resumen y pie */
-  --tinta-texto: #f7f3ec;
-  --destaque-hero: #f3cfa0;
+  --borde: #ecdccb;
+  --tinta: #3b1e2a; /* ciruela: barra del resumen y pie */
+  --tinta-texto: #fbf1e6;
+  --destaque-hero: #f7c9b6;
+  /* Paleta de decoradora: flores, tela y papel */
+  --rosa: #e3958d;
+  --rosa-suave: #f9dfd8;
+  --salvia: #84a074;
+  --salvia-suave: #e1ead6;
+  --mostaza: #d9a23a;
+  --mostaza-suave: #f8e7bf;
+  --cielo: #7fa9c4;
+  --cielo-suave: #dde9f0;
+  --fuente-mano: "Caveat", "Manrope", cursive;
   --wa: #25d366;
   --error: #c2412d;
   --ok: #2f7a4a;
@@ -44,6 +54,14 @@
   --destaque-hero: #e8c27a;
   --error: #ff6b81;
   --ok: #6fdcb4;
+  --rosa: #e59a94;
+  --rosa-suave: #3a2430;
+  --salvia: #9db38c;
+  --salvia-suave: #24302a;
+  --mostaza: #e8c27a;
+  --mostaza-suave: #3a3020;
+  --cielo: #9cc0d6;
+  --cielo-suave: #1e2a33;
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
   --sombra-fuerte: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
   color-scheme: dark;
@@ -63,6 +81,14 @@
   --destaque-hero: #e9d3ae;
   --error: #a3352a;
   --ok: #4f7a4a;
+  --rosa: #c99a8e;
+  --rosa-suave: #f2e4de;
+  --salvia: #9aa58c;
+  --salvia-suave: #e7ebdf;
+  --mostaza: #c9a15b;
+  --mostaza-suave: #f2e8d3;
+  --cielo: #9aafbd;
+  --cielo-suave: #e4ebef;
   --fuente-titulo: "Jost", "Manrope", system-ui, sans-serif;
   --peso-titulo: 400;
   --peso-destacado: 300;
@@ -1669,4 +1695,375 @@ body.en-portada .wa-flotante {
   .opc-desc {
     font-size: 12.5px;
   }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CAPA "DECORADORA" — más color y formas orgánicas, como un
+   moodboard de una decoradora de eventos: papel, letra a mano,
+   banderines, ramitas, arcos y baldosas de colores.
+   (Tema elegante: queda sobrio, sin letra a mano.)
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --ola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48V26C90 6 180 6 270 22s180 22 270 6 180-26 270-12 180 28 270 14 180-28 270-14 90 14 90 14V48z'/%3E%3C/svg%3E");
+  --ramita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 48'%3E%3Cpath d='M3 40C30 33 62 26 117 9' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M26 35c-3-9 2-17 12-20 1 9-4 17-12 20zM50 28c-3-9 2-17 12-20 1 9-4 17-12 20zM74 21c-3-9 2-16 11-19 1 9-3 16-11 19zM36 33c8 4 17 3 23-3-8-4-17-3-23 3zM60 26c8 4 17 3 23-3-8-4-17-3-23 3zM84 19c8 3 16 2 21-4-8-3-16-2-21 4z'/%3E%3C/svg%3E");
+  --subrayado: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C40 3 80 3 110 7s62 5 87-2' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --banderin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cpath d='M0 2Q18 7 36 2' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 4.2 18 28 33 4.2Q18 8.6 3 4.2z'/%3E%3C/svg%3E");
+  --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-tema="oscuro"] {
+  --papel: none;
+}
+body {
+  background-image: var(--papel);
+}
+
+/* Letra a mano para las palabras destacadas y los sobretítulos */
+:root:not([data-tema="elegante"]) h1 em,
+:root:not([data-tema="elegante"]) h2 em {
+  position: relative;
+  display: inline-block;
+  font-family: var(--fuente-mano);
+  font-weight: 600;
+  letter-spacing: 0;
+  font-size: 1.12em;
+  line-height: 0.95;
+  padding-right: 0.08em;
+}
+:root:not([data-tema="elegante"]) h2 em::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 4%;
+  bottom: -0.06em;
+  height: 0.16em;
+  background: var(--mostaza);
+  -webkit-mask: var(--subrayado) center / 100% 100% no-repeat;
+  mask: var(--subrayado) center / 100% 100% no-repeat;
+}
+:root:not([data-tema="elegante"]) .hero h1 em {
+  font-size: 1.18em;
+}
+:root:not([data-tema="elegante"]) .sobretitulo {
+  font-family: var(--fuente-mano);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--primario);
+  gap: 8px;
+  margin-bottom: 4px;
+}
+:root:not([data-tema="elegante"]) .sobretitulo::before {
+  width: 46px;
+  height: 20px;
+  background: var(--salvia);
+  -webkit-mask: var(--ramita) center / contain no-repeat;
+  mask: var(--ramita) center / contain no-repeat;
+}
+
+/* Portada: borde de abajo ondulado */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 34px;
+  z-index: 2;
+  background: var(--fondo);
+  -webkit-mask: var(--ola) center / 100% 100% no-repeat;
+  mask: var(--ola) center / 100% 100% no-repeat;
+}
+.hero-in {
+  padding-bottom: 64px;
+}
+.hero-libre {
+  border-radius: 22px 22px 22px 6px;
+}
+
+/* "Por qué elegirnos": baldosas de colores con forma de piedra */
+.porque {
+  background: transparent;
+  border-bottom: 0;
+  padding: 18px 0 8px;
+}
+.porque-item,
+.porque-item:nth-child(odd),
+.porque-item:nth-child(even) {
+  border: 0;
+}
+.porque-item {
+  --tono: var(--rosa);
+  --tono-suave: var(--rosa-suave);
+}
+.porque-item:nth-child(4n + 2) {
+  --tono: var(--salvia);
+  --tono-suave: var(--salvia-suave);
+}
+.porque-item:nth-child(4n + 3) {
+  --tono: var(--mostaza);
+  --tono-suave: var(--mostaza-suave);
+}
+.porque-item:nth-child(4n + 4) {
+  --tono: var(--cielo);
+  --tono-suave: var(--cielo-suave);
+}
+.porque-icono,
+.porque-item:nth-child(even) .porque-icono {
+  width: 60px;
+  height: 58px;
+  font-size: 26px;
+  border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  background: var(--tono-suave);
+  color: color-mix(in srgb, var(--tono) 70%, #2b201d);
+  box-shadow: none;
+  transform: rotate(-4deg);
+}
+.porque-item:nth-child(even) .porque-icono {
+  border-radius: 44% 56% 46% 54% / 56% 44% 56% 44%;
+  transform: rotate(5deg);
+}
+.porque-icono .duo {
+  opacity: 0.45;
+}
+
+/* Galería: arco para la foto grande, cartelitos de papel en las otras */
+.galeria-item {
+  border-radius: 20px;
+  box-shadow: 0 14px 30px -20px rgba(59, 30, 42, 0.5);
+}
+.galeria-item.grande {
+  border-radius: 999px 999px 20px 20px;
+}
+.galeria-pie,
+.galeria-item:not(.grande) .galeria-pie {
+  left: 10px;
+  right: auto;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 2px 12px 3px;
+  border-radius: 4px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: var(--fuente-mano);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.galeria-item:nth-child(even) .galeria-pie {
+  transform: rotate(1.5deg);
+}
+.galeria-item:not(.grande) .galeria-pie {
+  font-size: 16px;
+  padding: 1px 9px 2px;
+}
+[data-tema="elegante"] .galeria-pie {
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+}
+.filtro.activo {
+  background: var(--primario);
+  border-color: var(--primario);
+  color: var(--superficie);
+}
+
+/* Cotizador: banderines arriba, pasos con números a mano y colores */
+.cotizador {
+  position: relative;
+  background: var(--suave-fondo) var(--papel);
+  padding-top: 92px;
+}
+.cotizador::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, var(--rosa) 0 36px, var(--mostaza) 36px 72px, var(--salvia) 72px 108px, var(--cielo) 108px 144px, var(--acento) 144px 180px);
+  -webkit-mask: var(--banderin) 0 0 / 36px 30px repeat-x;
+  mask: var(--banderin) 0 0 / 36px 30px repeat-x;
+}
+[data-tema="elegante"] .cotizador::before {
+  opacity: 0.55;
+}
+.paso {
+  border-radius: 26px;
+  border-color: color-mix(in srgb, var(--borde) 80%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 16px 32px -26px rgba(59, 30, 42, 0.45);
+}
+[data-tema="elegante"] .paso {
+  border-radius: var(--radio);
+}
+.paso {
+  --tono: var(--rosa);
+  --tono-suave: var(--rosa-suave);
+}
+#paso-fecha,
+#pasos-adicionales .paso:nth-child(4n + 3) {
+  --tono: var(--salvia);
+  --tono-suave: var(--salvia-suave);
+}
+#paso-personas,
+#pasos-adicionales .paso:nth-child(4n + 4) {
+  --tono: var(--mostaza);
+  --tono-suave: var(--mostaza-suave);
+}
+#pasos-adicionales .paso:nth-child(4n + 1) {
+  --tono: var(--cielo);
+  --tono-suave: var(--cielo-suave);
+}
+:root:not([data-tema="elegante"]) .paso-num {
+  font-family: var(--fuente-mano);
+  font-size: 24px;
+  font-weight: 700;
+  min-width: 42px;
+  height: 40px;
+  border-radius: 55% 45% 52% 48% / 50% 55% 45% 50%;
+  background: var(--tono-suave);
+  color: color-mix(in srgb, var(--tono) 60%, #2b201d);
+  transform: rotate(-6deg);
+}
+:root:not([data-tema="elegante"]) .paso-num::before {
+  content: "";
+}
+.opc-icono {
+  background: var(--tono-suave);
+  box-shadow: none;
+  color: color-mix(in srgb, var(--tono) 62%, #2b201d);
+  border-radius: 45% 55% 50% 50% / 52% 48% 52% 48%;
+}
+.opc-icono .duo {
+  opacity: 0.45;
+}
+.opc {
+  border-radius: 20px;
+}
+[data-tema="elegante"] .opc {
+  border-radius: 10px;
+}
+.opc.activo {
+  background: color-mix(in srgb, var(--tono-suave) 45%, var(--superficie));
+}
+.opc-total {
+  background: var(--tono-suave);
+  color: color-mix(in srgb, var(--tono) 55%, #2b201d);
+}
+.cal-dia.elegido {
+  border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%;
+}
+
+/* Resumen: como una tarjeta de invitación */
+.resumen-cuerpo h3 {
+  font-size: 28px;
+}
+:root:not([data-tema="elegante"]) .resumen-sobre {
+  font-family: var(--fuente-mano);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--acento);
+}
+
+/* Pie: ciruela con borde ondulado arriba */
+.pie {
+  position: relative;
+  margin-top: 34px;
+}
+.pie::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -33px;
+  height: 34px;
+  background: var(--tinta);
+  -webkit-mask: var(--ola) center / 100% 100% no-repeat;
+  mask: var(--ola) center / 100% 100% no-repeat;
+  transform: rotate(180deg);
+}
+:root:not([data-tema="elegante"]) .pie-marca small {
+  font-family: var(--fuente-mano);
+  font-size: 24px;
+  opacity: 0.85;
+  color: var(--destaque-hero);
+}
+.pie-titulo {
+  color: var(--rosa);
+}
+
+/* "Por qué elegirnos" como tarjetitas de color */
+.porque {
+  padding: 22px 0 0;
+}
+.porque .porque-grid {
+  gap: 10px;
+}
+.porque .porque-item,
+.porque .porque-item:nth-child(odd),
+.porque .porque-item:nth-child(even),
+.porque .porque-item:first-child {
+  padding: 18px 16px 20px;
+  border: 0;
+  border-radius: 28px 22px 30px 20px;
+  background: color-mix(in srgb, var(--tono-suave) 70%, transparent);
+}
+.porque .porque-item:nth-child(even) {
+  border-radius: 22px 30px 20px 28px;
+}
+.porque .porque-item .porque-icono {
+  background: var(--superficie);
+  margin-bottom: 12px;
+}
+.porque-item h3 {
+  font-size: 19px;
+}
+.galeria {
+  padding-top: 56px;
+}
+
+/* Resumen: franja de colores arriba, como una tarjeta de invitación */
+.resumen-cuerpo {
+  position: relative;
+}
+.resumen-cuerpo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 6px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, var(--rosa) 0 20%, var(--mostaza) 20% 40%, var(--salvia) 40% 60%, var(--cielo) 60% 80%, var(--acento) 80%);
+}
+
+@media (min-width: 640px) {
+  .porque .porque-grid {
+    gap: 14px;
+  }
+  .porque .porque-item,
+  .porque .porque-item:nth-child(odd),
+  .porque .porque-item:nth-child(even),
+  .porque .porque-item:first-child {
+    padding: 24px 22px 26px;
+  }
+  .galeria {
+    padding-top: 72px;
+  }
+  .hero::after {
+    height: 48px;
+  }
+}
+[data-tema="oscuro"] .paso-num,
+[data-tema="oscuro"] .opc-icono,
+[data-tema="oscuro"] .porque .porque-item .porque-icono,
+[data-tema="oscuro"] .opc-total {
+  color: var(--tono);
 }

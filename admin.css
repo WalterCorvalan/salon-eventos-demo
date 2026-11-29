@@ -4,16 +4,25 @@
    de marca (--p-marca / --p-acento) sale de config.js.
    ══════════════════════════════════════════════════════════════ */
 :root {
-  --p-fondo: #f4f4f2;
-  --p-superficie: #ffffff;
-  --p-suave: #efeeeb;
-  --p-borde: #e5e3df;
-  --p-texto: #1c1a17;
-  --p-apagado: #6f6b63;
-  --p-tenue: #9b968c;
-  --p-marca: #b65a33; /* terracota del salón (acento de config.js) */
-  --p-acento: #b8893f; /* champagne */
-  --p-tinta: #18150f; /* menú y tarjeta del próximo evento */
+  --p-fondo: #fbf4ea; /* papel */
+  --p-superficie: #fffdf9;
+  --p-suave: #f6e8da;
+  --p-borde: #efdfcf;
+  --p-texto: #2b201d;
+  --p-apagado: #75655c;
+  --p-tenue: #a08f83;
+  --p-marca: #7a2e45; /* vino (primario del salón) */
+  --p-acento: #cf6a3f; /* terracota (acento del salón) */
+  --p-tinta: #3b1e2a; /* ciruela: menú y barra de abajo */
+  --rosa: #e3958d;
+  --rosa-suave: #f9dfd8;
+  --salvia: #84a074;
+  --salvia-suave: #e1ead6;
+  --mostaza: #d9a23a;
+  --mostaza-suave: #f8e7bf;
+  --cielo: #7fa9c4;
+  --cielo-suave: #dde9f0;
+  --p-mano: "Caveat", "Manrope", cursive;
   --p-ok: #2f7a4a;
   --p-aviso: #a8691b;
   --p-error: #c2412d;
@@ -2055,4 +2064,246 @@ h3 {
   .pnl-opciones {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CAPA "DECORADORA" (igual que la web): papel, letra a mano,
+   baldosas de colores con forma orgánica, banderines y ramitas.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --banderin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cpath d='M0 2Q18 7 36 2' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 4.2 18 28 33 4.2Q18 8.6 3 4.2z'/%3E%3C/svg%3E");
+  --ramita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 48'%3E%3Cpath d='M3 40C30 33 62 26 117 9' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M26 35c-3-9 2-17 12-20 1 9-4 17-12 20zM50 28c-3-9 2-17 12-20 1 9-4 17-12 20zM74 21c-3-9 2-16 11-19 1 9-3 16-11 19zM36 33c8 4 17 3 23-3-8-4-17-3-23 3zM60 26c8 4 17 3 23-3-8-4-17-3-23 3zM84 19c8 3 16 2 21-4-8-3-16-2-21 4z'/%3E%3C/svg%3E");
+  --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body.pnl {
+  background-image: var(--papel);
+}
+
+/* Baldosas: forma de piedra, de colores */
+.pnl-baldosa {
+  border-radius: 46% 54% 50% 50% / 54% 46% 54% 46%;
+}
+.pnl-baldosa.t-rosa,
+.pnl-baldosa.t-salvia,
+.pnl-baldosa.t-mostaza,
+.pnl-baldosa.t-cielo {
+  background: var(--suave-t);
+  color: color-mix(in srgb, var(--tono-t) 62%, #2b201d);
+  box-shadow: none;
+}
+.pnl-baldosa.t-rosa { --tono-t: var(--rosa); --suave-t: var(--rosa-suave); }
+.pnl-baldosa.t-salvia { --tono-t: var(--salvia); --suave-t: var(--salvia-suave); }
+.pnl-baldosa.t-mostaza { --tono-t: var(--mostaza); --suave-t: var(--mostaza-suave); }
+.pnl-baldosa.t-cielo { --tono-t: var(--cielo); --suave-t: var(--cielo-suave); }
+.pnl-baldosa[class*="t-"] .duo {
+  opacity: 0.45;
+}
+.pnl-kpi:nth-child(odd) .pnl-baldosa {
+  transform: rotate(-5deg);
+}
+.pnl-kpi:nth-child(even) .pnl-baldosa {
+  transform: rotate(4deg);
+}
+
+/* Letra a mano */
+.pnl-barra-sobre {
+  font-family: var(--p-mano);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--p-marca);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pnl-barra-sobre::before {
+  content: "";
+  width: 34px;
+  height: 14px;
+  flex-shrink: 0;
+  background: var(--salvia);
+  -webkit-mask: var(--ramita) center / contain no-repeat;
+  mask: var(--ramita) center / contain no-repeat;
+}
+.pnl-mes {
+  font-family: var(--p-mano);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--p-marca);
+}
+.pnl-marca-txt small {
+  font-family: var(--p-mano);
+  font-size: 18px !important;
+  color: var(--rosa) !important;
+}
+.pnl-previa-sobre,
+.pnl-nav-grupo {
+  font-family: var(--p-mano);
+  font-size: 18px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.pnl-sobre-claro {
+  font-family: var(--p-mano);
+  font-size: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fbe3c4;
+}
+
+/* Tarjetas con bordes más blandos */
+.pnl-tarjeta,
+.pnl-kpi {
+  border-radius: 26px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 16px 34px -28px rgba(59, 30, 42, 0.5);
+}
+.pnl-kpi:nth-child(1) { background: color-mix(in srgb, var(--rosa-suave) 45%, var(--p-superficie)); }
+.pnl-kpi:nth-child(2) { background: color-mix(in srgb, var(--salvia-suave) 45%, var(--p-superficie)); }
+.pnl-kpi:nth-child(3) { background: color-mix(in srgb, var(--mostaza-suave) 45%, var(--p-superficie)); }
+.pnl-kpi:nth-child(4) { background: color-mix(in srgb, var(--cielo-suave) 45%, var(--p-superficie)); }
+
+/* Próximo evento: foto, banderines colgando y marco de papel */
+.pnl-proximo {
+  border-radius: 30px;
+  padding-top: 40px;
+}
+.pnl-proximo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  z-index: 1;
+  background: repeating-linear-gradient(90deg, var(--rosa) 0 30px, var(--mostaza) 30px 60px, var(--salvia) 60px 90px, var(--cielo) 90px 120px, var(--p-acento) 120px 150px);
+  -webkit-mask: var(--banderin) 0 0 / 30px 26px repeat-x;
+  mask: var(--banderin) 0 0 / 30px 26px repeat-x;
+}
+.pnl-proximo::after {
+  border-color: rgba(251, 227, 196, 0.35);
+  border-radius: 22px;
+}
+.pnl-proximo-faltan {
+  background: var(--mostaza-suave);
+  color: #5a3a10;
+  border-radius: 14px 10px 14px 8px;
+  transform: rotate(3deg);
+}
+.pnl-proximo h2 {
+  margin-top: 10px;
+}
+
+/* Gráfico: realizados en vino, reservados en mostaza rayado */
+.ley-r,
+.pnl-barra-r {
+  background: var(--p-marca);
+}
+.ley-p,
+.pnl-barra-p {
+  background: repeating-linear-gradient(135deg, var(--mostaza) 0 4px, color-mix(in srgb, var(--mostaza) 65%, #fff) 4px 7px);
+}
+.pnl-col-barras span {
+  border-radius: 10px 10px 3px 3px;
+}
+.pnl-tipos-lista li:nth-child(4n + 1) .pnl-tipo-barra i { background: var(--rosa); }
+.pnl-tipos-lista li:nth-child(4n + 2) .pnl-tipo-barra i { background: var(--salvia); }
+.pnl-tipos-lista li:nth-child(4n + 3) .pnl-tipo-barra i { background: var(--mostaza); }
+.pnl-tipos-lista li:nth-child(4n + 4) .pnl-tipo-barra i { background: var(--cielo); }
+
+/* Fecha del evento como etiqueta de papel */
+.pnl-dia {
+  background: var(--rosa-suave);
+  color: var(--p-marca);
+  border-radius: 16px 14px 18px 12px;
+}
+.pnl-dia.pasado {
+  background: var(--p-suave);
+}
+.pnl-evento:nth-child(4n + 2) .pnl-dia:not(.pasado) { background: var(--salvia-suave); color: #3e5333; }
+.pnl-evento:nth-child(4n + 3) .pnl-dia:not(.pasado) { background: var(--mostaza-suave); color: #6b4a12; }
+.pnl-evento:nth-child(4n + 4) .pnl-dia:not(.pasado) { background: var(--cielo-suave); color: #2f5068; }
+
+/* Botones y chips en vino; destacados en terracota */
+.pnl-btn.pri {
+  background: var(--p-marca);
+}
+.pnl-chip.activo {
+  background: var(--p-marca);
+  border-color: var(--p-marca);
+}
+.pnl-opcion,
+.pnl-foto,
+.pnl-espacio,
+.pnl-esp-fotos {
+  border-radius: 22px;
+}
+.pnl-portada {
+  border-radius: 999px 999px 26px 26px;
+}
+@media (min-width: 640px) {
+  .pnl-portada {
+    border-radius: 200px 200px 26px 26px;
+  }
+}
+
+/* Menú lateral y barra de abajo en ciruela, la sección activa en rosa */
+@media (min-width: 1024px) {
+  .pnl-app {
+    background: linear-gradient(90deg, var(--p-tinta) 264px, transparent 264px);
+  }
+  .pnl-lateral {
+    background: var(--p-tinta) var(--papel);
+  }
+  .pnl-lateral::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: repeating-linear-gradient(90deg, var(--rosa) 0 26px, var(--mostaza) 26px 52px, var(--salvia) 52px 78px, var(--cielo) 78px 104px);
+    -webkit-mask: var(--banderin) 0 0 / 26px 22px repeat-x;
+    mask: var(--banderin) 0 0 / 26px 22px repeat-x;
+    opacity: 0.9;
+  }
+  .pnl-lateral {
+    padding-top: 40px;
+  }
+  .pnl-nav-item.activo {
+    background: var(--rosa-suave);
+    color: var(--p-tinta);
+  }
+  .pnl-nav-item.activo .pnl-baldosa {
+    background: var(--p-superficie);
+    color: var(--p-marca);
+    box-shadow: none;
+  }
+}
+.pnl-tab.activo {
+  background: var(--rosa-suave);
+  color: var(--p-tinta);
+  box-shadow: none;
+}
+.pnl-logo {
+  background: var(--rosa-suave);
+  color: var(--p-marca);
+  box-shadow: none;
+  border-radius: 46% 54% 50% 50% / 54% 46% 54% 46%;
+}
+.pnl-kpi .pnl-baldosa {
+  background: var(--p-superficie);
+  box-shadow: 0 6px 14px -10px rgba(59, 30, 42, 0.5);
+}
+.pnl-kpi:nth-child(1) { background: color-mix(in srgb, var(--rosa-suave) 70%, var(--p-superficie)); }
+.pnl-kpi:nth-child(2) { background: color-mix(in srgb, var(--salvia-suave) 70%, var(--p-superficie)); }
+.pnl-kpi:nth-child(3) { background: color-mix(in srgb, var(--mostaza-suave) 70%, var(--p-superficie)); }
+.pnl-kpi:nth-child(4) { background: color-mix(in srgb, var(--cielo-suave) 70%, var(--p-superficie)); }
+.pnl-kpi {
+  border-color: transparent;
+}
+.pnl-tabs {
+  background: color-mix(in srgb, var(--p-tinta) 95%, transparent);
 }

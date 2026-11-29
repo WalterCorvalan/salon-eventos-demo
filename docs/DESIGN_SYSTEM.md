@@ -1,24 +1,36 @@
 # Sistema de diseño
 
 ## 01 Identidad
-Cálido, festivo, claro, confiable.
+Cálido, festivo, colorido y hecho a mano: como el moodboard de una **decoradora de eventos** (Walter, 29/11: "nada que parezca IA"). Papel, letra a mano, banderines, ramitas, arcos y baldosas de colores.
 
 ## 02 Colores (por tema, variables CSS en `style.css`)
 | Token | Claro (quinta) | Oscuro (party hall) | Elegante (casamientos) | Uso |
 |---|---|---|---|---|
-| `--fondo` | #F7F3EC | #0B0A10 | #FAF7F2 | Fondo de página |
-| `--superficie` | #FFFFFF | #15131D | #FFFFFF | Tarjetas |
-| `--suave-fondo` | #EFE8DC | #1C1928 | #F1EBE2 | Secciones alternas, íconos |
-| `--texto` | #1C1A17 | #F4F1EA | #24201C | Texto principal |
-| `--apagado` | #6B645A | #A19BB0 | #776E63 | Texto secundario |
-| `--primario` | #1F3D2B | #C9B6FF | #24201C | Selección, precios |
-| `--acento` | #C8643B | #E8C27A | #A88452 | Botones principales, palabras destacadas |
-| `--tinta` | #161512 | #1C1928 | #24201C | Barra del resumen y pie |
-| `--borde` | #E4DCCD | #2A2638 | #E7DED1 | Bordes |
+| `--fondo` | #FBF4EA (papel) | #0B0A10 | #FAF7F2 | Fondo de página (con grano de papel) |
+| `--superficie` | #FFFDF9 | #15131D | #FFFFFF | Tarjetas |
+| `--suave-fondo` | #F6E8DA | #1C1928 | #F1EBE2 | Secciones alternas |
+| `--texto` | #2B201D | #F4F1EA | #24201C | Texto principal |
+| `--apagado` | #75655C | #A19BB0 | #776E63 | Texto secundario |
+| `--primario` | #7A2E45 (vino) | #C9B6FF | #24201C | Selección, precios, sobretítulos |
+| `--acento` | #CF6A3F (terracota) | #E8C27A | #A88452 | Botones principales |
+| `--tinta` | #3B1E2A (ciruela) | #1C1928 | #24201C | Barra del resumen y pie |
+| `--borde` | #ECDCCB | #2A2638 | #E7DED1 | Bordes |
+| `--rosa` / `--rosa-suave` | #E3958D / #F9DFD8 | #E59A94 / #3A2430 | #C99A8E / #F2E4DE | Paleta de decoradora: baldosas, banderines, subrayados |
+| `--salvia` / `--salvia-suave` | #84A074 / #E1EAD6 | #9DB38C / #24302A | #9AA58C / #E7EBDF | idem (ramitas) |
+| `--mostaza` / `--mostaza-suave` | #D9A23A / #F8E7BF | #E8C27A / #3A3020 | #C9A15B / #F2E8D3 | idem (subrayado a mano) |
+| `--cielo` / `--cielo-suave` | #7FA9C4 / #DDE9F0 | #9CC0D6 / #1E2A33 | #9AAFBD / #E4EBEF | idem |
 | `--wa` | #25D366 | #25D366 | #25D366 | Botón WhatsApp |
 | `--error` | #C2412D | #FF6B81 | #A3352A | Fechas ocupadas, errores |
 
 Un cliente puede pisar `primario` y `acento` con sus colores en `config.js` (`marca.colores`).
+
+## 02b Detalles "hechos a mano" (capa decoradora al final de `style.css`)
+- Palabras destacadas (`h1 em`, `h2 em`) y sobretítulos en **Caveat** (letra a mano, no es serif), con subrayado dibujado en mostaza y una ramita en salvia. El tema elegante queda sobrio, sin letra a mano.
+- Banderines de colores arriba del cotizador; borde ondulado entre la portada y el contenido, y arriba del pie.
+- "Por qué elegirnos": tarjetitas de color (rosa, salvia, mostaza, cielo) con el ícono en una baldosa con forma de piedra.
+- Galería: la foto grande con forma de arco; los epígrafes como cartelitos de papel inclinados.
+- Pasos del cotizador: número a mano en una baldosa de color; cada paso toma un color de la paleta para sus íconos.
+- Las formas y dibujos son máscaras SVG pintadas con los tokens (no hay colores fijos en los dibujos).
 
 ## 03 Tipografía
 - Títulos: Bricolage Grotesque 700, letras juntas (-0.035em). La palabra destacada va en el mismo tipo pero fina (300) y en `--acento`. Tema elegante: Jost 400 (destacada en cursiva fina).
@@ -54,14 +66,13 @@ Las fotos de la demo son reales, con licencia libre (CC0 o Unsplash): ver `img/d
 - Celular: < 640px · Tablet: 640–1024px · Escritorio: > 1024px (resumen pasa a columna lateral fija).
 
 ## 09 Panel del dueño (`admin.css`)
-- Contenido claro sobre fondo #F4F4F2; tokens propios `--p-*` (superficie #FFFFFF, suave #EFEEEB, borde #E5E3DF, texto #1C1A17, apagado #6F6B63, tenue #9B968C; estados ok #2F7A4A, aviso #A8691B, error #C2412D, info #3B5F9A, siempre con texto).
-- Identidad propia, distinta de Mangos (Walter, 29/11): color principal = **acento del salón** (`--p-marca`, terracota #B65A33; se pisa con `marca.colores.acento`), segundo tono champagne `--p-acento` #B8893F, y **tinta** `--p-tinta` #18150F para el menú lateral, la barra de abajo del celular y las barras de "realizados". Nada de verde de fondo.
-- Tarjeta "Próximo evento": **foto del espacio** con degradé oscuro, marco fino dorado y etiqueta champagne "En N días".
-- Bricolage Grotesque (títulos y montos) + Manrope. Tarjetas blancas de 20px con sombra suave.
-- Escritorio: menú lateral oscuro con baldosas; celular: barra flotante oscura abajo con 4 secciones (la activa en terracota).
-- Íconos a dos tonos en baldosas con degradé (terracota / champagne) o suaves; nunca de línea sueltos.
+- Mismo lenguaje que la web (decoradora): papel #FBF4EA con grano, tokens `--p-*` + la paleta rosa/salvia/mostaza/cielo. Color principal `--p-marca` = vino (`primario` del salón), `--p-acento` = terracota; menú lateral y barra de abajo en ciruela `--p-tinta` #3B1E2A con banderines; la sección activa en rosa suave.
+- Letra a mano (Caveat) en sobretítulos, meses del historial y etiquetas chicas. Títulos en Bricolage Grotesque, texto en Manrope.
+- Baldosas con forma de piedra en colores rotativos (rosa, salvia, mostaza, cielo); los números del año en tarjetas de esos colores.
+- "Próximo evento": foto del espacio, banderines colgando arriba y etiqueta "En N días" en mostaza.
+- Estados (ok #2F7A4A, aviso #A8691B, error #C2412D, info #3B5F9A) siempre con texto, nunca solo color.
 - Editar = hoja lateral en compu, hoja desde abajo en celular. Cada cambio muestra aviso con "Deshacer" (sin confirm/alert).
-- Gráfico "Eventos por mes": realizados en `--p-tinta` lisos, reservados en `--p-marca` rayados (se distinguen sin color), leyenda y texto al pasar.
+- Gráfico "Eventos por mes": realizados en vino lisos, reservados en mostaza rayados (se distinguen sin color), leyenda y texto al pasar.
 
 ## Reglas
 - Nunca usar colores fuera de los tokens.

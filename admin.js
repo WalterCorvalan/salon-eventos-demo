@@ -147,6 +147,10 @@
   function pildoraEstado(ev) {
     return '<span class="pnl-estado est-' + esc(ev.estado) + '">' + esc(estadoNombre(ev.estado)) + "</span>";
   }
+  var FLORES = ["rosa", "salvia", "mostaza", "cielo"];
+  function flor(i) {
+    return FLORES[((i % 4) + 4) % 4];
+  }
   function baldosa(nombre, tono, tam) {
     return '<span class="pnl-baldosa' + (tono ? " t-" + tono : "") + (tam ? " " + tam : "") + '">' + ico(nombre) + "</span>";
   }
@@ -161,8 +165,8 @@
     var m = C.marca;
     document.title = "Panel · " + m.nombre;
     var colores = m.colores || {};
-    // El panel usa el acento del salón como color principal (el verde queda para la web)
-    if (colores.acento) document.documentElement.style.setProperty("--p-marca", colores.acento);
+    if (colores.primario) document.documentElement.style.setProperty("--p-marca", colores.primario);
+    if (colores.acento) document.documentElement.style.setProperty("--p-acento", colores.acento);
     var logo = m.logo ? '<img src="' + esc(m.logo) + '" alt="">' : ico(m.logoEmoji || "sparkles");
     $("pnl-marca").innerHTML =
       '<span class="pnl-logo">' + logo + '</span><span class="pnl-marca-txt"><strong>' + esc(m.nombre) + "</strong><small>Panel del salón</small></span>";
@@ -278,10 +282,10 @@
 
     // Números del año
     var kpis = [
-      { ico: "calendar-heart", tono: "marca", txt: "Eventos " + anio, val: miles(r.eventosAnio), sub: r.consultas ? r.consultas + " consulta" + (r.consultas === 1 ? "" : "s") + " sin cerrar" : "Sin consultas pendientes" },
-      { ico: "users", tono: "acento", txt: "Invitados " + anio, val: miles(r.invitadosAnio), sub: r.eventosAnio ? "Promedio " + miles(r.invitadosAnio / r.eventosAnio) + " por evento" : "Todavía sin eventos" },
-      { ico: "trending-up", tono: "marca", txt: "Facturado " + anio, val: pesos(r.facturadoAnio), sub: "Eventos realizados y reservados" },
-      { ico: "hand-coins", tono: "acento", txt: "Saldo por cobrar", val: pesos(r.porCobrar), sub: "De los eventos que vienen" },
+      { ico: "calendar-heart", tono: "rosa", txt: "Eventos " + anio, val: miles(r.eventosAnio), sub: r.consultas ? r.consultas + " consulta" + (r.consultas === 1 ? "" : "s") + " sin cerrar" : "Sin consultas pendientes" },
+      { ico: "users", tono: "salvia", txt: "Invitados " + anio, val: miles(r.invitadosAnio), sub: r.eventosAnio ? "Promedio " + miles(r.invitadosAnio / r.eventosAnio) + " por evento" : "Todavía sin eventos" },
+      { ico: "trending-up", tono: "mostaza", txt: "Facturado " + anio, val: pesos(r.facturadoAnio), sub: "Eventos realizados y reservados" },
+      { ico: "hand-coins", tono: "cielo", txt: "Saldo por cobrar", val: pesos(r.porCobrar), sub: "De los eventos que vienen" },
     ];
     html +=
       '<div class="pnl-kpis">' +
@@ -365,7 +369,7 @@
           filas
             .map(function (t, i) {
               var pct = Math.round((cuenta[t.id] / total) * 100);
-              return '<li>' + baldosa(t.icono, i % 2 ? "acento" : "marca", "chica") + '<div class="pnl-tipo-txt"><span><b>' + esc(t.nombre) + "</b><em>" + cuenta[t.id] + "</em></span>" +
+              return '<li>' + baldosa(t.icono, flor(i), "chica") + '<div class="pnl-tipo-txt"><span><b>' + esc(t.nombre) + "</b><em>" + cuenta[t.id] + "</em></span>" +
                 '<span class="pnl-tipo-barra"><i style="width:' + pct + '%"></i></span></div></li>';
             })
             .join("") +
@@ -615,7 +619,7 @@
       var g = estado.espacios[ei];
       var fijo = (esp.precio && esp.precio.modelo) === "fijo";
       html +=
-        '<article class="pnl-tarjeta pnl-espacio"><header>' + baldosa(esp.icono, ei % 2 ? "acento" : "marca", "chica") +
+        '<article class="pnl-tarjeta pnl-espacio"><header>' + baldosa(esp.icono, flor(ei), "chica") +
         "<div><h3>" + esc(esp.nombre) + "</h3><small>" + esp.min + " a " + esp.max + " invitados · " + (fijo ? "alquiler fijo" : "por invitado") + "</small></div></header>" +
         esp.turnos
           .map(function (t, ti) {
@@ -634,7 +638,7 @@
     estado.adicionales.forEach(function (cat, ci) {
       var visibles = cat.items.filter(function (it) { return !it.oculto; }).length;
       html +=
-        '<section class="pnl-bloque"><div class="pnl-bloque-cab">' + baldosa(cat.icono || "sparkles", ci % 2 ? "marca" : "acento") +
+        '<section class="pnl-bloque"><div class="pnl-bloque-cab">' + baldosa(cat.icono || "sparkles", flor(ci + 1)) +
         "<div><h2>" + esc(cat.titulo) + "</h2><p>" + visibles + " de " + cat.items.length + " opciones visibles en la web</p></div>" +
         '<div class="pnl-bloque-acc"><button type="button" class="pnl-icono-btn" data-cat-editar="' + ci + '" aria-label="Editar categoría ' + esc(cat.titulo) + '">' + ico("pencil") + "</button></div></div>" +
         '<div class="pnl-opciones">' +
@@ -644,7 +648,7 @@
             return (
               '<article class="pnl-opcion' + (it.oculto ? " oculta" : "") + '">' +
               '<button type="button" class="pnl-opcion-cuerpo" data-item="' + ci + ":" + ii + '" aria-label="Editar ' + esc(it.nombre) + '">' +
-              baldosa(it.icono || "sparkles", "suave") +
+              baldosa(it.icono || "sparkles", flor(ci + 1), "chica") +
               '<span class="pnl-opcion-txt"><b>' + esc(it.nombre) + "</b><small>" + esc(it.desc || "") + "</small></span>" +
               '<span class="pnl-opcion-precio"><b>' + esc(tp.monto) + "</b><small>" + esc(tp.unidad) + "</small></span></button>" +
               '<label class="pnl-switch" title="' + (it.oculto ? "Oculta en la web" : "Visible en la web") + '"><input type="checkbox" data-visible="' + ci + ":" + ii + '"' + (it.oculto ? "" : " checked") + ' aria-label="Mostrar ' + esc(it.nombre) + ' en la web"><i></i></label>' +
@@ -897,7 +901,7 @@
     C.espacios.forEach(function (esp, ei) {
       var fotos = estado.espacios[ei] ? estado.espacios[ei].fotos : [];
       html +=
-        '<article class="pnl-tarjeta pnl-esp-fotos"><header>' + baldosa(esp.icono, ei % 2 ? "acento" : "marca", "chica") + "<div><h3>" + esc(esp.nombre) + "</h3><small>" + fotos.length + " fotos</small></div></header>" +
+        '<article class="pnl-tarjeta pnl-esp-fotos"><header>' + baldosa(esp.icono, flor(ei), "chica") + "<div><h3>" + esc(esp.nombre) + "</h3><small>" + fotos.length + " fotos</small></div></header>" +
         '<div class="pnl-tira">' +
         fotos
           .map(function (src, fi) {
