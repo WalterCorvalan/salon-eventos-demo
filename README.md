@@ -47,7 +47,7 @@ Demo en vivo: Worker `salon-eventos` (https://salon-eventos.waltercorvalan505.wo
 8. Registrar en el panel: abono mensual, fecha de alta, dominio y vencimiento.
 
 ## Panel del dueño
-`admin.html` (en la demo: "Ver el panel del dueño" en la franja de arriba). Inicio con el próximo evento y números del año, historial de eventos, precios y opciones del cotizador (agregar tarjetas nuevas, ocultar, borrar) y fotos de la web. Hoy guarda en el navegador del dueño; la fase 2 (base de datos + login) está en `docs/PANEL-FASE-2.md`.
+`admin.html` (en la demo: "Ver el panel del dueño" en la franja de arriba). Inicio con el próximo evento y números del año, historial de eventos con su organización (mozos, DJ, shows, juegos propios o alquilados, pileta y otros lugares, y cuánto queda), stock de juegos y lugares, precios y opciones del cotizador (agregar tarjetas nuevas, ocultar, borrar) y fotos de la web. Hoy guarda en el navegador del dueño; la fase 2 (base de datos + login) está en `docs/PANEL-FASE-2.md`.
 
 ## Mantenimiento
 - Nueva fecha reservada → agregarla en `fechasOcupadas` y hacer push (Netlify publica solo).

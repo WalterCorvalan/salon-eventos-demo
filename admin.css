@@ -2307,3 +2307,553 @@ body.pnl {
 .pnl-tabs {
   background: color-mix(in srgb, var(--p-tinta) 95%, transparent);
 }
+
+/* ══════════ ORGANIZACIÓN DE CADA EVENTO ══════════ */
+.pnl-tabs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.pnl-tab span {
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .pnl-hoja-panel.ancha {
+    width: min(620px, 100%);
+  }
+}
+
+/* Pestañas dentro de la hoja */
+.pnl-pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--p-suave);
+  background-image: var(--papel);
+}
+.pnl-pestanas button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--p-apagado);
+}
+.pnl-pestanas button[aria-selected="true"] {
+  background: var(--p-superficie);
+  color: var(--p-marca);
+  box-shadow: 0 6px 14px -10px rgba(59, 30, 42, 0.5);
+}
+.pnl-pestanas em {
+  font-style: normal;
+  font-size: 11.5px;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--rosa-suave);
+  color: var(--p-marca);
+}
+.pnl-pestana-panel[hidden] {
+  display: none;
+}
+.pnl-form > .pnl-pestana-panel:not(.pnl-org) {
+  display: grid;
+  gap: inherit;
+}
+.pnl-org {
+  display: grid;
+  gap: 16px;
+}
+
+/* Cuentas: cobrás / organización / te queda */
+.pnl-org-cuentas {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--p-tinta);
+  background-image: var(--papel);
+  color: #fbf1e6;
+}
+.pnl-org-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pnl-org-numeros small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(251, 241, 230, 0.7);
+}
+.pnl-org-numeros strong {
+  display: block;
+  font: 700 15px/1.25 var(--p-titulo);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pnl-org-numeros .queda strong {
+  color: #f7c9b6;
+  font-size: 17px;
+}
+.pnl-org-numeros .queda small {
+  font: 600 16px/1 var(--p-mano);
+  color: #f7c9b6;
+}
+.pnl-org-numeros .queda.negativo strong {
+  color: #ffb4a6;
+}
+.pnl-org-barra {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin-top: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pnl-org-barra i,
+.pnl-org-leyenda i {
+  display: block;
+  background: var(--tono-b);
+}
+.pnl-org-barra i {
+  border-radius: 999px;
+  min-width: 6px;
+}
+.t-rosa { --tono-b: var(--rosa); }
+.t-cielo { --tono-b: var(--cielo); }
+.t-mostaza { --tono-b: var(--mostaza); }
+.t-salvia { --tono-b: var(--salvia); }
+.pnl-org-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(251, 241, 230, 0.8);
+}
+.pnl-org-leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pnl-org-leyenda i {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+/* Bloques: personal, shows, juegos, lugares */
+.pnl-org-bloque {
+  --tono-bl: var(--tono-b);
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--tono-bl) 30%, var(--p-borde));
+  background: color-mix(in srgb, var(--tono-bl) 7%, var(--p-superficie));
+}
+.pnl-org-cab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pnl-org-cab h3 {
+  font: 700 16px/1.2 var(--p-titulo);
+}
+.pnl-org-cab p {
+  font-size: 12.5px;
+  color: var(--p-apagado);
+}
+.pnl-baldosa.mini {
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+}
+.pnl-org-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px 9px 12px;
+  border-radius: 14px;
+  background: var(--p-superficie);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.pnl-org-tip > .ico {
+  color: var(--p-acento);
+  flex-shrink: 0;
+}
+.pnl-org-tip span {
+  flex: 1;
+}
+.pnl-org-tip button {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--p-marca);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+.pnl-org-fila {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--p-superficie);
+  border: 1px solid var(--p-borde);
+}
+.pnl-org-fila.alerta {
+  border-color: color-mix(in srgb, var(--p-error) 50%, var(--p-borde));
+}
+.pnl-org-fila.alerta small {
+  color: var(--p-error);
+  font-weight: 700;
+}
+.pnl-org-linea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pnl-org-linea > input,
+.pnl-org-linea > select,
+.pnl-horas {
+  height: 40px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--p-borde);
+  background: var(--p-fondo);
+  font-size: 14.5px;
+  outline: 0;
+}
+.pnl-org-linea > input:focus,
+.pnl-org-linea > select:focus,
+.pnl-horas:focus-within {
+  border-color: var(--p-marca);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-marca) 14%, transparent);
+}
+.pnl-org-linea > select {
+  flex: 0 0 118px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  font-weight: 700;
+  background: var(--p-fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2375655c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center / 14px;
+}
+.pnl-org-linea > input {
+  flex: 1;
+  font-weight: 600;
+}
+.pnl-org-linea > input.ancho {
+  font-weight: 500;
+}
+.pnl-horas {
+  display: flex;
+  align-items: center;
+  flex: 0 0 64px;
+  padding: 0 10px;
+}
+.pnl-horas input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 700 15px var(--p-titulo);
+  text-align: right;
+}
+.pnl-horas i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--p-tenue);
+  margin-left: 2px;
+}
+.pnl-org-linea .pnl-plata {
+  flex: 0 0 120px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--p-fondo);
+}
+.pnl-org-linea .pnl-plata input {
+  font-size: 15px;
+}
+.pnl-icono-btn.chico {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  font-size: 16px;
+}
+.pnl-icono-btn.chico:hover {
+  color: var(--p-error);
+}
+.pnl-org-nombre {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.pnl-org-nombre b {
+  font-size: 14.5px;
+}
+.pnl-org-nombre small {
+  font-size: 12px;
+  color: var(--p-apagado);
+}
+.pnl-org-cant {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--p-borde);
+  background: var(--p-fondo);
+}
+.pnl-org-cant button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 100%;
+  color: var(--p-apagado);
+  font-size: 15px;
+}
+.pnl-org-cant b {
+  min-width: 18px;
+  text-align: center;
+  font: 700 15px var(--p-titulo);
+  font-variant-numeric: tabular-nums;
+}
+.pnl-org-cant.grande {
+  height: 42px;
+}
+.pnl-org-cant.grande button {
+  width: 40px;
+}
+.pnl-org-sumar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pnl-org-sumar > button,
+.pnl-org-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px dashed color-mix(in srgb, var(--tono-bl) 55%, var(--p-borde));
+  color: color-mix(in srgb, var(--tono-bl) 55%, var(--p-texto));
+  font-weight: 700;
+  font-size: 13px;
+}
+.pnl-org-sumar > button:hover {
+  background: color-mix(in srgb, var(--tono-bl) 12%, transparent);
+}
+.pnl-org-stock {
+  position: relative;
+  border-style: solid;
+  background: var(--p-superficie);
+  padding-right: 6px;
+}
+.pnl-org-stock select {
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  max-width: 220px;
+}
+.pnl-check.lugar span .ico {
+  font-size: 16px;
+}
+.pnl-check.lugar input:checked + span {
+  border-color: var(--salvia);
+  background: var(--salvia-suave);
+  color: color-mix(in srgb, var(--salvia) 55%, #2b201d);
+}
+
+/* En la lista de eventos y en el próximo */
+.pnl-evento-org {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  color: var(--p-acento) !important;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pnl-evento-org .ico {
+  flex-shrink: 0;
+}
+.pnl-proximo-org {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(251, 241, 230, 0.94);
+  color: var(--p-tinta);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+.pnl-proximo-org span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pnl-proximo-org .ico:first-child {
+  color: var(--p-acento);
+  font-size: 17px;
+}
+
+/* ══════════ JUEGOS Y LUGARES ══════════ */
+.pnl-stock {
+  display: grid;
+  gap: 18px;
+}
+.pnl-stock > .pnl-tarjeta {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+.pnl-stock-items,
+.pnl-lugares-lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pnl-stock-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 18px;
+  background: var(--p-fondo);
+  border: 1px solid var(--p-borde);
+}
+.pnl-stock-abrir {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.pnl-stock-txt,
+.pnl-lugares-lista span:not(.pnl-baldosa) {
+  min-width: 0;
+  display: grid;
+}
+.pnl-stock-txt strong,
+.pnl-lugares-lista strong {
+  font-size: 15px;
+}
+.pnl-stock-txt small,
+.pnl-lugares-lista small {
+  font-size: 12.5px;
+  color: var(--p-apagado);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.pnl-lugares-lista button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px 8px 10px;
+  border-radius: 16px;
+  background: var(--p-fondo);
+  border: 1px solid var(--p-borde);
+  text-align: left;
+}
+.pnl-lugares-lista button > span:not(.pnl-baldosa) {
+  flex: 1;
+}
+.pnl-lugares-lista button > .ico {
+  color: var(--p-tenue);
+}
+.pnl-mini-monto {
+  margin-left: auto;
+  font: 700 14px var(--p-titulo);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  .pnl-stock {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .pnl-stock-lista {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 420px) {
+  .pnl-org-linea > select {
+    flex-basis: 104px;
+  }
+  .pnl-org-linea .pnl-plata {
+    flex-basis: 108px;
+  }
+  .pnl-horas {
+    flex-basis: 56px;
+  }
+}
+@media (max-width: 480px) {
+  .pnl-org-fila:not(.propio) .pnl-baldosa.mini {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .pnl-org-cant.grande {
+    height: 38px;
+  }
+  .pnl-org-cant.grande button {
+    width: 30px;
+  }
+  .pnl-stock-item {
+    gap: 6px;
+  }
+  .pnl-stock-abrir {
+    gap: 10px;
+  }
+  .pnl-stock-abrir .pnl-baldosa {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+  .pnl-org-linea .pnl-plata {
+    flex-basis: 100px;
+  }
+  .pnl-horas {
+    flex-basis: 50px;
+    padding: 0 8px;
+  }
+}
+.pnl-check {
+  position: relative;
+}
+.pnl-evento-org span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

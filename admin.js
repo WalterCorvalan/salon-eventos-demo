@@ -24,6 +24,7 @@
   var SECCIONES = [
     { id: "inicio", nombre: "Inicio", corto: "Inicio", icono: "layout-dashboard", sobre: "Tu salón hoy" },
     { id: "eventos", nombre: "Eventos", corto: "Eventos", icono: "calendar-heart", sobre: "Historial y próximas fechas" },
+    { id: "stock", nombre: "Juegos y lugares", corto: "Juegos", icono: "castle", sobre: "Lo tuyo y lo que se habilita" },
     { id: "precios", nombre: "Menú y precios", corto: "Precios", icono: "tag", sobre: "Lo que ve el cliente en el cotizador" },
     { id: "fotos", nombre: "Fotos de la web", corto: "Fotos", icono: "images", sobre: "Portada, galería y espacios" },
   ];
@@ -234,6 +235,7 @@
     var verWebMovil = '<a class="pnl-icono-btn solo-movil" href="index.html" target="_blank" rel="noopener" aria-label="Ver mi web">' + ico("external-link") + "</a>";
     var accion = "";
     if (vista === "inicio" || vista === "eventos") accion = '<button type="button" class="pnl-btn pri" data-accion="nuevo-evento">' + ico("plus") + '<span>Nuevo <span class="solo-escritorio-i">evento</span></span></button>';
+    if (vista === "stock") accion = '<button type="button" class="pnl-btn pri" data-accion="nuevo-stock">' + ico("plus") + '<span>Agregar <span class="solo-escritorio-i">juego</span></span></button>';
     if (vista === "precios") accion = '<button type="button" class="pnl-btn pri" data-accion="nueva-categoria">' + ico("plus") + '<span>Nueva <span class="solo-escritorio-i">categoría</span></span></button>';
     if (vista === "fotos") accion = '<button type="button" class="pnl-btn pri" data-accion="subir-galeria">' + ico("upload") + '<span>Subir <span class="solo-escritorio-i">fotos</span></span></button>';
     $("pnl-acciones").innerHTML = verWeb + verWebMovil + accion;
@@ -243,6 +245,7 @@
     if (vista === "eventos") html = vistaEventos();
     if (vista === "precios") html = vistaPrecios();
     if (vista === "fotos") html = vistaFotos();
+    if (vista === "stock") html = vistaStock();
     $("pnl-contenido").innerHTML = html;
     if (vista === "eventos") {
       var b = $("pnl-buscar");
@@ -272,7 +275,9 @@
         "<div><small>Invitados</small><strong>" + miles(p.invitados) + "</strong></div>" +
         "<div><small>Total</small><strong>" + pesos(p.total) + "</strong></div>" +
         "<div><small>" + (saldo ? "Falta cobrar" : "Pagado") + "</small><strong>" + (saldo ? pesos(saldo) : ico("circle-check")) + "</strong></div>" +
-        "</div></article>";
+        "</div>" +
+        '<button type="button" class="pnl-proximo-org" data-evento-org="' + esc(p.id) + '">' + ico("clipboard-list") + "<span>" + (textoOrg(p) ? esc(textoOrg(p)) : "Organizar personal, música y juegos") + "</span>" + ico("arrow-right") + "</button>" +
+        "</article>";
     } else {
       html +=
         '<article class="pnl-proximo vacio" style="--foto:url(\'' + cssUrl(estado.hero) + '\')"><span class="pnl-sobre-claro">' + ico("calendar-check") + "Próximo evento</span><h2>No hay fechas reservadas</h2>" +
@@ -443,7 +448,8 @@
         '<button type="button" class="pnl-evento" data-evento="' + esc(ev.id) + '">' +
         '<span class="pnl-dia grande' + (ev.fecha < hoyIso() ? " pasado" : "") + '"><b>' + (d ? d.getDate() : "–") + "</b><small>" + (d ? DIAS[d.getDay()] : "") + "</small></span>" +
         '<span class="pnl-evento-txt"><strong>' + esc(ev.nombre) + "</strong>" +
-        '<small><span class="pnl-tipo-chip">' + ico(tipo.icono) + esc(tipo.nombre) + "</span>" + esc(espacio(ev.espacio).nombre) + " · " + esc(turnoNombre(ev.espacio, ev.turno)) + "</small></span>" +
+        '<small><span class="pnl-tipo-chip">' + ico(tipo.icono) + esc(tipo.nombre) + "</span>" + esc(espacio(ev.espacio).nombre) + " · " + esc(turnoNombre(ev.espacio, ev.turno)) + "</small>" +
+        (textoOrg(ev) ? '<small class="pnl-evento-org">' + ico("clipboard-list") + "<span>" + esc(textoOrg(ev)) + "</span></small>" : "") + "</span>" +
         '<span class="pnl-evento-inv">' + ico("users") + "<b>" + miles(ev.invitados) + "</b></span>" +
         '<span class="pnl-evento-plata"><b>' + pesos(ev.total) + "</b><small>" + (ev.estado === "consulta" ? "Presupuestado" : saldo ? "Falta " + pesos(saldo) : "Pagado") + "</small></span>" +
         pildoraEstado(ev) +
@@ -453,11 +459,12 @@
     return html;
   }
 
-  function abrirEvento(id) {
+  function abrirEvento(id, pestana) {
     var ev = id
       ? P.copia(estado.eventos.filter(function (e) { return e.id === id; })[0])
-      : { id: "", fecha: "", nombre: "", tipo: "cumple", cliente: "", telefono: "", espacio: C.espacios[0].id, turno: C.espacios[0].turnos[0].id, invitados: C.espacios[0].min, total: 0, sena: 0, estado: "senado", notas: "" };
+      : { id: "", fecha: "", nombre: "", tipo: "cumple", cliente: "", telefono: "", espacio: C.espacios[0].id, turno: C.espacios[0].turnos[0].id, invitados: C.espacios[0].min, total: 0, sena: 0, estado: "senado", notas: "", org: P.orgVacia() };
     if (!ev) return;
+    var org = P.normalizarOrg(ev.org);
     var opciones = function (lista, actual) {
       return lista
         .map(function (o) {
@@ -465,8 +472,13 @@
         })
         .join("");
     };
+    var cuentaOrg = org.personal.length + org.shows.length + org.juegos.length;
     var cuerpo =
+      '<div class="pnl-pestanas" role="tablist">' +
+      '<button type="button" role="tab" data-pestana="datos" aria-selected="true">' + ico("calendar-heart") + "Datos</button>" +
+      '<button type="button" role="tab" data-pestana="org" aria-selected="false">' + ico("clipboard-list") + "Organización" + (cuentaOrg ? "<em>" + cuentaOrg + "</em>" : "") + "</button></div>" +
       '<form class="pnl-form" id="form-evento" novalidate>' +
+      '<div class="pnl-pestana-panel" data-panel="datos">' +
       campo("Nombre del evento", '<input name="nombre" required maxlength="80" placeholder="Ej.: 15 de Martina" value="' + esc(ev.nombre) + '">') +
       '<div class="pnl-dos">' +
       campo("Tipo", '<select name="tipo">' + opciones(P.TIPOS_EVENTO, ev.tipo) + "</select>") +
@@ -491,6 +503,8 @@
       campo("Teléfono", '<input name="telefono" type="tel" inputmode="tel" maxlength="25" placeholder="Opcional" value="' + esc(ev.telefono) + '">') +
       "</div>" +
       campo("Notas", '<textarea name="notas" rows="3" maxlength="500" placeholder="Menú especial, horarios, pedidos del cliente…">' + esc(ev.notas) + "</textarea>") +
+      "</div>" +
+      '<div class="pnl-pestana-panel pnl-org" data-panel="org" id="ev-org" hidden></div>' +
       "</form>";
     var pie =
       (id ? '<button type="button" class="pnl-btn peligro" id="ev-borrar">' + ico("trash-2") + "Borrar</button>" : "") +
@@ -499,6 +513,30 @@
     abrirHoja(id ? "Editar evento" : "Nuevo evento", cuerpo, pie);
 
     var f = $("form-evento");
+    var datosEvento = function () {
+      return { id: ev.id, fecha: f.fecha.value, invitados: numero(f.invitados.value), total: numero(f.total.value) };
+    };
+    var pintarOrg = enlazarOrg($("ev-org"), ev, org, datosEvento);
+    function mostrar(cual) {
+      document.querySelectorAll("[data-pestana]").forEach(function (b) {
+        b.setAttribute("aria-selected", String(b.getAttribute("data-pestana") === cual));
+      });
+      f.querySelectorAll("[data-panel]").forEach(function (x) {
+        x.hidden = x.getAttribute("data-panel") !== cual;
+      });
+      document.querySelector(".pnl-hoja-panel").classList.toggle("ancha", cual === "org");
+      if (cual === "org") pintarOrg();
+      $("pnl-hoja-cuerpo").scrollTop = 0;
+    }
+    document.querySelectorAll("[data-pestana]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mostrar(b.getAttribute("data-pestana"));
+      });
+    });
+    var errorDatos = function (input, texto) {
+      mostrar("datos");
+      return marcarError(input, texto);
+    };
     function revisar() {
       var esp = espacio(f.espacio.value);
       if (!esp.turnos.some(function (t) { return t.id === f.turno.value; })) {
@@ -524,13 +562,16 @@
       sug.querySelector("b").textContent = pesos(r.total);
     }
     f.addEventListener("input", function (e) {
+      if (e.target.closest("#ev-org")) return;
       if (e.target.name === "total" || e.target.name === "sena") {
         var v = numero(e.target.value);
         e.target.value = v ? miles(v) : "";
       }
       revisar();
     });
-    f.addEventListener("change", revisar);
+    f.addEventListener("change", function (e) {
+      if (!e.target.closest("#ev-org")) revisar();
+    });
     $("ev-sugerido").addEventListener("click", function () {
       f.total.value = miles(this.getAttribute("data-monto"));
     });
@@ -539,13 +580,13 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var nombre = recortar(f.nombre.value, 80);
-      if (!nombre) return marcarError(f.nombre, "Poné un nombre para reconocerlo.");
-      if (!Q.parseFecha(f.fecha.value)) return marcarError(f.fecha, "Elegí la fecha.");
+      if (!nombre) return errorDatos(f.nombre, "Poné un nombre para reconocerlo.");
+      if (!Q.parseFecha(f.fecha.value)) return errorDatos(f.fecha, "Elegí la fecha.");
       var inv = numero(f.invitados.value);
-      if (inv < 1 || inv > 5000) return marcarError(f.invitados, "Poné cuántos invitados (1 a 5.000).");
+      if (inv < 1 || inv > 5000) return errorDatos(f.invitados, "Poné cuántos invitados (1 a 5.000).");
       var total = numero(f.total.value);
       var sena = numero(f.sena.value);
-      if (sena > total) return marcarError(f.sena, "Lo cobrado no puede ser más que el total.");
+      if (sena > total) return errorDatos(f.sena, "Lo cobrado no puede ser más que el total.");
       var datos = {
         id: ev.id || P.idNuevo("ev"),
         nombre: nombre,
@@ -560,6 +601,7 @@
         cliente: recortar(f.cliente.value, 60),
         telefono: recortar(f.telefono.value, 25),
         notas: String(f.notas.value || "").trim().slice(0, 500),
+        org: limpiarOrg(org),
       };
       var ok = cambiar(function () {
         var i = estado.eventos.findIndex(function (x) { return x.id === datos.id; });
@@ -568,6 +610,7 @@
       }, id ? "Evento guardado." : "Evento agregado" + (P.eventoBloquea(datos) && datos.fecha >= hoyIso() ? ": la fecha ya figura reservada en tu web." : "."));
       if (ok) cerrarHoja();
     });
+    if (pestana === "org") mostrar("org");
     if (id) {
       $("ev-borrar").addEventListener("click", function () {
         cerrarHoja();
@@ -576,6 +619,283 @@
         }, "Borraste «" + ev.nombre + "».");
       });
     }
+  }
+
+  /* ══════════ ORGANIZACIÓN DE UN EVENTO (personal, shows, juegos, lugares) ══════════ */
+  function buscar(lista, id) {
+    return lista.filter(function (x) { return x.id === id; })[0];
+  }
+  function rol(id) {
+    return buscar(P.ROLES, id) || P.ROLES[P.ROLES.length - 1];
+  }
+  function tipoShow(id) {
+    return buscar(P.TIPOS_SHOW, id) || P.TIPOS_SHOW[P.TIPOS_SHOW.length - 1];
+  }
+  function itemStock(id) {
+    return buscar(estado.stock, id);
+  }
+  function opcionesDe(lista, actual) {
+    return lista
+      .map(function (o) {
+        return '<option value="' + esc(o.id) + '"' + (o.id === actual ? " selected" : "") + ">" + esc(o.nombre) + "</option>";
+      })
+      .join("");
+  }
+  function plata(path, valor, etiqueta) {
+    return '<span class="pnl-plata"><i>$</i><input data-o="' + path + '" data-plata inputmode="numeric" maxlength="11" value="' + (valor ? miles(valor) : "") + '" placeholder="0" aria-label="' + esc(etiqueta) + '"></span>';
+  }
+  function horasInput(path, valor) {
+    return '<span class="pnl-horas"><input data-o="' + path + '" data-num inputmode="numeric" maxlength="2" value="' + (valor || "") + '" placeholder="0" aria-label="Horas"><i>h</i></span>';
+  }
+  function quitar(path, nombre) {
+    return '<button type="button" class="pnl-icono-btn chico" data-o-quitar="' + path + '" aria-label="Quitar ' + esc(nombre || "") + '">' + ico("trash-2") + "</button>";
+  }
+
+  /* Resumen corto para las listas: "8 de personal · DJ · Pileta" */
+  function textoOrg(ev) {
+    var o = P.normalizarOrg(ev.org);
+    var partes = [];
+    if (o.personal.length) partes.push(o.personal.length + " de personal");
+    o.shows.forEach(function (s) { partes.push(tipoShow(s.tipo).nombre); });
+    var alq = o.juegos.filter(function (j) { return j.origen === "alquilado"; }).length;
+    if (alq) partes.push(alq + " alquiler" + (alq > 1 ? "es" : ""));
+    o.lugares.forEach(function (l) {
+      var x = buscar(estado.lugares, l);
+      if (x) partes.push(x.nombre);
+    });
+    return partes.join(" · ");
+  }
+
+  function vistaOrg(ev, o) {
+    var c = P.costos({ total: ev.total, org: o });
+    var inv = ev.invitados || 0;
+    var sug = P.mozosSugeridos(inv);
+    var h = "";
+
+    // Cuentas del evento
+    h +=
+      '<section class="pnl-org-cuentas" id="org-cuentas">' + cuentasOrg(c) + "</section>";
+
+    // Personal
+    h += '<section class="pnl-org-bloque t-rosa"><header class="pnl-org-cab">' + baldosa("concierge-bell", "rosa", "chica") +
+      "<div><h3>Personal</h3><p>" + (o.personal.length ? o.personal.length + " persona" + (o.personal.length > 1 ? "s" : "") + " · " + pesos(c.personal) : "Mozos, barra, cocina, seguridad…") + "</p></div></header>";
+    if (inv) {
+      var falta = sug - c.mozos;
+      h += '<p class="pnl-org-tip">' + ico("sparkles") + "<span>Para " + miles(inv) + " invitados conviene tener <b>" + sug + " mozo" + (sug > 1 ? "s" : "") + "</b> (1 cada " + P.INVITADOS_POR_MOZO + "). " +
+        (falta > 0 ? "Tenés " + c.mozos + "." : "Ya está cubierto.") + "</span>" +
+        (falta > 0 ? '<button type="button" data-o-sumar="personal:mozo:' + falta + '">Sumar ' + falta + "</button>" : "") + "</p>";
+    }
+    h += o.personal
+      .map(function (p, i) {
+        var r = rol(p.rol);
+        return '<div class="pnl-org-fila">' +
+          '<div class="pnl-org-linea">' + baldosa(r.icono, "rosa", "mini") +
+          '<select data-o="personal.' + i + '.rol" aria-label="Puesto">' + opcionesDe(P.ROLES, p.rol) + "</select>" +
+          '<input data-o="personal.' + i + '.nombre" maxlength="50" placeholder="Nombre" value="' + esc(p.nombre) + '" aria-label="Nombre">' +
+          quitar("personal." + i, p.nombre) + "</div>" +
+          '<div class="pnl-org-linea">' +
+          '<input class="ancho" data-o="personal.' + i + '.servicio" maxlength="70" placeholder="Qué hace: mesas, barra, recepción…" value="' + esc(p.servicio) + '" aria-label="Servicio">' +
+          horasInput("personal." + i + ".horas", p.horas) + plata("personal." + i + ".pago", p.pago, "Pago") + "</div></div>";
+      })
+      .join("");
+    h += '<div class="pnl-org-sumar">' + P.ROLES.map(function (r) {
+      return '<button type="button" data-o-sumar="personal:' + r.id + '">' + ico("plus") + esc(r.nombre) + "</button>";
+    }).join("") + "</div></section>";
+
+    // Música y shows
+    h += '<section class="pnl-org-bloque t-cielo"><header class="pnl-org-cab">' + baldosa("headphones", "cielo", "chica") +
+      "<div><h3>Música y shows</h3><p>" + (o.shows.length ? o.shows.length + " contratado" + (o.shows.length > 1 ? "s" : "") + " · " + pesos(c.shows) : "DJ, animación, banda, foto y video") + "</p></div></header>";
+    h += o.shows
+      .map(function (s, i) {
+        return '<div class="pnl-org-fila">' +
+          '<div class="pnl-org-linea">' + baldosa(tipoShow(s.tipo).icono, "cielo", "mini") +
+          '<select data-o="shows.' + i + '.tipo" aria-label="Qué es">' + opcionesDe(P.TIPOS_SHOW, s.tipo) + "</select>" +
+          '<input data-o="shows.' + i + '.nombre" maxlength="50" placeholder="Quién (nombre o empresa)" value="' + esc(s.nombre) + '" aria-label="Quién">' +
+          quitar("shows." + i, s.nombre) + "</div>" +
+          '<div class="pnl-org-linea">' +
+          '<input class="ancho" data-o="shows.' + i + '.nota" maxlength="80" placeholder="Detalle: horario, qué incluye…" value="' + esc(s.nota) + '" aria-label="Detalle">' +
+          horasInput("shows." + i + ".horas", s.horas) + plata("shows." + i + ".pago", s.pago, "Pago") + "</div></div>";
+      })
+      .join("");
+    h += '<div class="pnl-org-sumar">' + P.TIPOS_SHOW.map(function (t) {
+      return '<button type="button" data-o-sumar="shows:' + t.id + '">' + ico("plus") + esc(t.nombre) + "</button>";
+    }).join("") + "</div></section>";
+
+    // Juegos y equipos
+    h += '<section class="pnl-org-bloque t-mostaza"><header class="pnl-org-cab">' + baldosa("castle", "mostaza", "chica") +
+      "<div><h3>Juegos y equipos</h3><p>" + (o.juegos.length ? o.juegos.length + " en total" + (c.juegos ? " · alquileres " + pesos(c.juegos) : "") : "Los tuyos o alquilados para esta fecha") + "</p></div></header>";
+    h += o.juegos
+      .map(function (j, i) {
+        if (j.origen === "propio") {
+          var st = itemStock(j.stock);
+          var tengo = st ? st.cantidad : 0;
+          var usados = P.enUso(estado, ev.fecha, j.stock, ev.id);
+          var libres = Math.max(0, tengo - usados);
+          var mal = j.cantidad > libres;
+          return '<div class="pnl-org-fila propio' + (mal ? " alerta" : "") + '">' +
+            '<div class="pnl-org-linea">' + baldosa(st ? st.icono : "package", "mostaza", "mini") +
+            '<span class="pnl-org-nombre"><b>' + esc(st ? st.nombre : j.nombre) + '</b><small>Propio · ' +
+            (mal ? "solo te quedan " + libres + " libre" + (libres === 1 ? "" : "s") + " ese día" : "tenés " + tengo + (usados ? ", " + usados + " ya en otro evento ese día" : "")) + "</small></span>" +
+            '<span class="pnl-org-cant"><button type="button" data-o-cant="' + i + ':-1" aria-label="Uno menos">' + ico("minus") + "</button><b>" + j.cantidad + '</b><button type="button" data-o-cant="' + i + ':1" aria-label="Uno más">' + ico("plus") + "</button></span>" +
+            quitar("juegos." + i, j.nombre) + "</div></div>";
+        }
+        return '<div class="pnl-org-fila">' +
+          '<div class="pnl-org-linea">' + baldosa("tag", "mostaza", "mini") +
+          '<input class="ancho" data-o="juegos.' + i + '.nombre" maxlength="50" placeholder="Qué alquilás: pelotero grande, metegol…" value="' + esc(j.nombre) + '" aria-label="Qué alquilás">' +
+          '<span class="pnl-org-cant"><button type="button" data-o-cant="' + i + ':-1" aria-label="Uno menos">' + ico("minus") + "</button><b>" + j.cantidad + '</b><button type="button" data-o-cant="' + i + ':1" aria-label="Uno más">' + ico("plus") + "</button></span>" +
+          quitar("juegos." + i, j.nombre) + "</div>" +
+          '<div class="pnl-org-linea">' +
+          '<input class="ancho" data-o="juegos.' + i + '.proveedor" maxlength="50" placeholder="A quién se lo alquilás" value="' + esc(j.proveedor) + '" aria-label="Proveedor">' +
+          plata("juegos." + i + ".costo", j.costo, "Costo del alquiler") + "</div></div>";
+      })
+      .join("");
+    var delStock = estado.stock
+      .map(function (s) {
+        var libres = Math.max(0, s.cantidad - P.enUso(estado, ev.fecha, s.id, ev.id) - o.juegos.filter(function (j) { return j.origen === "propio" && j.stock === s.id; }).reduce(function (t, j) { return t + j.cantidad; }, 0));
+        return '<option value="' + esc(s.id) + '"' + (libres ? "" : " disabled") + ">" + esc(s.nombre) + " (" + (libres ? libres + " libre" + (libres > 1 ? "s" : "") : "no te queda") + ")</option>";
+      })
+      .join("");
+    h += '<div class="pnl-org-sumar">' +
+      (estado.stock.length ? '<label class="pnl-org-stock">' + ico("package") + '<select data-o-stock aria-label="Sumar un juego propio"><option value="">Sumar de tu stock…</option>' + delStock + "</select></label>" : "") +
+      '<button type="button" data-o-sumar="juegos:alquilado">' + ico("plus") + "Algo alquilado</button></div></section>";
+
+    // Lugares habilitados
+    h += '<section class="pnl-org-bloque t-salvia"><header class="pnl-org-cab">' + baldosa("waves", "salvia", "chica") +
+      "<div><h3>Lugares habilitados</h3><p>Qué se abre en este evento</p></div></header>";
+    h += estado.lugares.length
+      ? '<div class="pnl-checks">' + estado.lugares.map(function (l) {
+          return '<label class="pnl-check lugar"><input type="checkbox" data-o-lugar="' + esc(l.id) + '"' + (o.lugares.indexOf(l.id) !== -1 ? " checked" : "") + "><span>" + ico(l.icono) + esc(l.nombre) + "</span></label>";
+        }).join("") + "</div>"
+      : '<p class="pnl-ayuda">Cargá tus lugares (pileta, quincho, parque…) en <button type="button" class="pnl-link" data-vista="stock">Juegos y lugares</button>.</p>';
+    h += "</section>";
+    return h;
+  }
+
+  function cuentasOrg(c) {
+    var partes = [
+      { n: "Personal", v: c.personal, t: "rosa" },
+      { n: "Shows", v: c.shows, t: "cielo" },
+      { n: "Alquileres", v: c.juegos, t: "mostaza" },
+    ];
+    var barra = c.total
+      ? '<div class="pnl-org-barra" aria-hidden="true">' + partes.map(function (p) {
+          return p.v ? '<i class="t-' + p.t + '" style="flex:' + p.v + '"></i>' : "";
+        }).join("") + "</div>"
+      : "";
+    return '<div class="pnl-org-numeros">' +
+      "<div><small>Cobrás</small><strong>" + pesos(c.cobra) + "</strong></div>" +
+      "<div><small>Organización</small><strong>" + (c.total ? "− " + pesos(c.total) : pesos(0)) + "</strong></div>" +
+      '<div class="queda' + (c.queda < 0 ? " negativo" : "") + '"><small>Te queda</small><strong>' + pesos(c.queda) + "</strong></div></div>" +
+      barra +
+      '<p class="pnl-org-leyenda">' + partes.map(function (p) {
+        return '<span><i class="t-' + p.t + '"></i>' + p.n + " " + pesos(p.v) + "</span>";
+      }).join("") + "</p>";
+  }
+
+  /* Conecta la pestaña: el borrador se guarda recién con "Guardar" */
+  function enlazarOrg(cont, ev, o, datosEvento) {
+    function pintar(foco) {
+      var d = datosEvento();
+      cont.innerHTML = vistaOrg(d, o);
+      if (foco) {
+        var x = cont.querySelector('[data-o="' + foco + '"]');
+        if (x) x.focus();
+      }
+    }
+    function cuentas() {
+      var box = $("org-cuentas");
+      if (box) box.innerHTML = cuentasOrg(P.costos({ total: datosEvento().total, org: o }));
+    }
+    cont.addEventListener("input", function (e) {
+      var t = e.target;
+      var path = t.getAttribute("data-o");
+      if (!path || t.tagName === "SELECT") return;
+      var p = path.split(".");
+      var v = t.value;
+      if (t.hasAttribute("data-plata")) {
+        var n = numero(v);
+        t.value = n ? miles(n) : "";
+        v = n;
+      } else if (t.hasAttribute("data-num")) {
+        v = Math.min(48, numero(v));
+        t.value = v || "";
+      }
+      o[p[0]][Number(p[1])][p[2]] = v;
+      cuentas();
+    });
+    cont.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.tagName === "SELECT" && t.hasAttribute("data-o")) {
+        var p = t.getAttribute("data-o").split(".");
+        o[p[0]][Number(p[1])][p[2]] = t.value;
+        return pintar();
+      }
+      if (t.hasAttribute("data-o-stock") && t.value) {
+        var ya = o.juegos.filter(function (j) { return j.origen === "propio" && j.stock === t.value; })[0];
+        var st = itemStock(t.value);
+        if (ya) ya.cantidad++;
+        else o.juegos.push({ id: P.idNuevo("ju"), origen: "propio", nombre: st ? st.nombre : "", cantidad: 1, stock: t.value, costo: 0, proveedor: "" });
+        return pintar();
+      }
+      if (t.hasAttribute("data-o-lugar")) {
+        var id = t.getAttribute("data-o-lugar");
+        o.lugares = o.lugares.filter(function (x) { return x !== id; });
+        if (t.checked) o.lugares.push(id);
+      }
+    });
+    cont.addEventListener("click", function (e) {
+      var b;
+      if ((b = e.target.closest("[data-o-sumar]"))) {
+        var q = b.getAttribute("data-o-sumar").split(":");
+        var lista = o[q[0]];
+        var veces = Number(q[2]) || 1;
+        var nuevo;
+        for (var k = 0; k < veces; k++) {
+          if (q[0] === "personal") {
+            var igual = lista.filter(function (x) { return x.rol === q[1]; }).pop();
+            nuevo = { id: P.idNuevo("pe"), rol: q[1], nombre: "", servicio: "", horas: igual ? igual.horas : 6, pago: igual ? igual.pago : 0 };
+          } else if (q[0] === "shows") {
+            nuevo = { id: P.idNuevo("sh"), tipo: q[1], nombre: "", horas: q[1] === "animacion" ? 3 : 5, pago: 0, nota: "" };
+          } else {
+            nuevo = { id: P.idNuevo("ju"), origen: "alquilado", nombre: "", cantidad: 1, stock: "", costo: 0, proveedor: "" };
+          }
+          lista.push(nuevo);
+        }
+        return pintar(q[0] + "." + (lista.length - veces) + "." + "nombre");
+      }
+      if ((b = e.target.closest("[data-o-quitar]"))) {
+        var r = b.getAttribute("data-o-quitar").split(".");
+        o[r[0]].splice(Number(r[1]), 1);
+        return pintar();
+      }
+      if ((b = e.target.closest("[data-o-cant]"))) {
+        var c = b.getAttribute("data-o-cant").split(":").map(Number);
+        var j = o.juegos[c[0]];
+        j.cantidad = Math.max(1, Math.min(99, j.cantidad + c[1]));
+        return pintar();
+      }
+    });
+    pintar();
+    return pintar;
+  }
+
+  /* Al guardar: saca filas vacías y recorta textos */
+  function limpiarOrg(o) {
+    var x = P.normalizarOrg(o);
+    x.personal = x.personal
+      .map(function (p) { return Object.assign(p, { nombre: recortar(p.nombre, 50), servicio: recortar(p.servicio, 70) }); })
+      .filter(function (p) { return p.nombre || p.pago || p.servicio; });
+    x.shows = x.shows
+      .map(function (s) { return Object.assign(s, { nombre: recortar(s.nombre, 50), nota: recortar(s.nota, 80) }); })
+      .filter(function (s) { return s.nombre || s.pago || s.nota; });
+    x.juegos = x.juegos
+      .map(function (j) {
+        var st = j.origen === "propio" ? itemStock(j.stock) : null;
+        return Object.assign(j, { nombre: st ? st.nombre : recortar(j.nombre, 50), proveedor: recortar(j.proveedor, 50) });
+      })
+      .filter(function (j) { return j.origen === "propio" ? !!itemStock(j.stock) : j.nombre || j.costo; });
+    x.lugares = x.lugares.filter(function (l) { return !!buscar(estado.lugares, l); });
+    return x;
   }
 
   function campo(etiqueta, control, clase) {
@@ -594,6 +914,122 @@
       if (e) e.remove();
       input.removeEventListener("input", limpiar);
     });
+  }
+
+  /* ══════════ JUEGOS Y LUGARES (stock propio) ══════════ */
+  var ICONOS_STOCK = ["castle", "gamepad-2", "party-popper", "music", "headphones", "mic", "sparkles", "lamp", "armchair", "tent", "camera", "gift", "flame", "baby", "package"];
+  var ICONOS_LUGAR = ["waves", "trees", "flame", "music", "castle", "sun", "tent", "armchair", "landmark", "utensils", "car", "flower-2"];
+
+  /* Próximos eventos que usan algo propio */
+  function usosProximos(stockId) {
+    var h = hoyIso();
+    return eventosOrdenados().filter(function (ev) {
+      return ev.fecha >= h && ev.estado !== "cancelado" && P.normalizarOrg(ev.org).juegos.some(function (j) { return j.origen === "propio" && j.stock === stockId; });
+    });
+  }
+  function fechaCorta(iso) {
+    var d = Q.parseFecha(iso);
+    return d ? d.getDate() + " " + MESES_CORTOS[d.getMonth()] : "";
+  }
+
+  function vistaStock() {
+    var h = hoyIso();
+    var html = '<div class="pnl-stock">';
+
+    // Juegos y equipos propios
+    html += '<section class="pnl-tarjeta pnl-stock-lista"><div class="pnl-tarjeta-cab"><div><h3>Juegos y equipos propios</h3><p>Lo que es tuyo. En cada evento elegís cuántos usás.</p></div></div>';
+    if (estado.stock.length) {
+      html += '<ul class="pnl-stock-items">' + estado.stock.map(function (s, i) {
+        var usos = usosProximos(s.id);
+        return '<li class="pnl-stock-item">' +
+          '<button type="button" class="pnl-stock-abrir" data-stock="' + i + '">' + baldosa(s.icono, flor(i)) +
+          '<span class="pnl-stock-txt"><strong>' + esc(s.nombre) + "</strong><small>" +
+          (usos.length ? "Lo usan: " + usos.slice(0, 3).map(function (ev) { return fechaCorta(ev.fecha) + " · " + esc(ev.nombre); }).join(", ") + (usos.length > 3 ? " y " + (usos.length - 3) + " más" : "") : "Libre en los próximos eventos") +
+          "</small></span></button>" +
+          '<span class="pnl-org-cant grande"><button type="button" data-stock-cant="' + i + ':-1" aria-label="Uno menos de ' + esc(s.nombre) + '">' + ico("minus") + "</button><b>" + s.cantidad + '</b><button type="button" data-stock-cant="' + i + ':1" aria-label="Uno más de ' + esc(s.nombre) + '">' + ico("plus") + "</button></span></li>";
+      }).join("") + "</ul>";
+    } else {
+      html += '<div class="pnl-vacio">' + baldosa("castle", "suave") + "<p>Cargá lo que tenés propio: pelotero, metegol, inflables, sonido…</p></div>";
+    }
+    html += '<button type="button" class="pnl-opcion-nueva" data-accion="nuevo-stock">' + ico("plus") + "Agregar juego o equipo</button></section>";
+
+    // Lugares que se habilitan
+    html += '<section class="pnl-tarjeta pnl-lugares"><div class="pnl-tarjeta-cab"><div><h3>Lugares del salón</h3><p>Los que se abren solo en algunos eventos: pileta, quincho…</p></div></div>';
+    if (estado.lugares.length) {
+      html += '<ul class="pnl-lugares-lista">' + estado.lugares.map(function (l, i) {
+        var n = estado.eventos.filter(function (ev) {
+          return ev.fecha >= h && ev.estado !== "cancelado" && P.normalizarOrg(ev.org).lugares.indexOf(l.id) !== -1;
+        }).length;
+        return '<li><button type="button" data-lugar="' + i + '">' + baldosa(l.icono, flor(i + 1), "chica") +
+          '<span><strong>' + esc(l.nombre) + "</strong><small>" + (n ? "Habilitado en " + n + " evento" + (n > 1 ? "s" : "") + " que viene" + (n > 1 ? "n" : "") : "Sin habilitar por ahora") + "</small></span>" + ico("pencil") + "</button></li>";
+      }).join("") + "</ul>";
+    } else {
+      html += '<div class="pnl-vacio">' + baldosa("waves", "suave") + "<p>Todavía no cargaste lugares.</p></div>";
+    }
+    html += '<button type="button" class="pnl-opcion-nueva" data-accion="nuevo-lugar">' + ico("plus") + "Agregar lugar</button></section>";
+
+    // Alquileres que vienen (a quién llamar)
+    var alq = [];
+    eventosOrdenados().forEach(function (ev) {
+      if (ev.fecha < h || ev.estado === "cancelado") return;
+      P.normalizarOrg(ev.org).juegos.forEach(function (j) {
+        if (j.origen === "alquilado") alq.push({ ev: ev, j: j });
+      });
+    });
+    html += '<section class="pnl-tarjeta pnl-alquileres"><div class="pnl-tarjeta-cab"><div><h3>Alquileres que vienen</h3><p>Lo que tenés que pedir para cada fecha</p></div></div>';
+    html += alq.length
+      ? '<ul class="pnl-mini-lista">' + alq.map(function (a) {
+          var d = Q.parseFecha(a.ev.fecha);
+          return '<li><button type="button" class="pnl-mini" data-evento-org="' + esc(a.ev.id) + '">' +
+            '<span class="pnl-dia"><b>' + (d ? d.getDate() : "") + "</b><small>" + (d ? MESES_CORTOS[d.getMonth()] : "") + "</small></span>" +
+            '<span class="pnl-mini-txt"><strong>' + (a.j.cantidad > 1 ? a.j.cantidad + " × " : "") + esc(a.j.nombre) + "</strong><small>" + esc(a.ev.nombre) + (a.j.proveedor ? " · " + esc(a.j.proveedor) : "") + "</small></span>" +
+            '<span class="pnl-mini-monto">' + pesos(a.j.costo) + "</span></button></li>";
+        }).join("") + "</ul>"
+      : '<div class="pnl-vacio">' + baldosa("tag", "suave") + "<p>No hay alquileres en los próximos eventos.</p></div>";
+    html += "</section></div>";
+    return html;
+  }
+
+  function abrirStock(i, esLugar) {
+    var lista = esLugar ? estado.lugares : estado.stock;
+    var x = i === null ? { id: "", nombre: "", icono: esLugar ? "waves" : "castle", cantidad: 1 } : P.copia(lista[i]);
+    var iconos = (esLugar ? ICONOS_LUGAR : ICONOS_STOCK).map(function (n) {
+      return '<label class="pnl-ico-opc"><input type="radio" name="icono" value="' + n + '"' + (n === x.icono ? " checked" : "") + ' aria-label="' + n + '"><span>' + ico(n) + "</span></label>";
+    }).join("");
+    var cuerpo =
+      '<form class="pnl-form" id="form-stock" novalidate>' +
+      campo(esLugar ? "Nombre del lugar" : "Qué es", '<input name="nombre" required maxlength="50" placeholder="' + (esLugar ? "Ej.: Pileta, Quincho" : "Ej.: Pelotero chico, Metegol") + '" value="' + esc(x.nombre) + '">') +
+      (esLugar ? "" : campo("Cuántos tenés", '<input name="cantidad" inputmode="numeric" maxlength="3" value="' + esc(x.cantidad) + '">')) +
+      '<fieldset class="pnl-campo"><legend>Ícono</legend><div class="pnl-iconos">' + iconos + "</div></fieldset>" +
+      "</form>";
+    var pie =
+      (i !== null ? '<button type="button" class="pnl-btn peligro" id="st-borrar">' + ico("trash-2") + "Borrar</button>" : "") +
+      '<button type="button" class="pnl-btn sec" data-cerrar>Cancelar</button>' +
+      '<button type="submit" form="form-stock" class="pnl-btn pri">' + ico("check") + (i !== null ? "Guardar" : "Agregar") + "</button>";
+    abrirHoja(i !== null ? (esLugar ? "Editar lugar" : "Editar juego o equipo") : esLugar ? "Nuevo lugar" : "Nuevo juego o equipo", cuerpo, pie);
+    var f = $("form-stock");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nombre = recortar(f.nombre.value, 50);
+      if (!nombre) return marcarError(f.nombre, "Poné un nombre.");
+      var cant = esLugar ? 0 : numero(f.cantidad.value);
+      if (!esLugar && (cant < 1 || cant > 999)) return marcarError(f.cantidad, "Poné cuántos tenés (1 a 999).");
+      var icono = (f.querySelector("[name=icono]:checked") || {}).value || x.icono;
+      var nuevo = { id: x.id || P.idNuevo(esLugar ? "lu" : "st"), nombre: nombre, icono: icono };
+      if (!esLugar) nuevo.cantidad = cant;
+      if (cambiar(function () {
+        if (i === null) lista.push(nuevo);
+        else lista[i] = nuevo;
+      }, i === null ? "«" + nombre + "» agregado." : "Guardado.")) cerrarHoja();
+    });
+    if (i !== null) {
+      $("st-borrar").addEventListener("click", function () {
+        cerrarHoja();
+        cambiar(function () {
+          lista.splice(i, 1);
+        }, "Borraste «" + x.nombre + "». Ya no aparece para elegir en los eventos.");
+      });
+    }
   }
 
   /* ══════════ MENÚ Y PRECIOS ══════════ */
@@ -988,6 +1424,7 @@
     var h = $("pnl-hoja");
     if (h.hidden) return;
     h.classList.remove("abierta");
+    document.querySelector(".pnl-hoja-panel").classList.remove("ancha");
     document.body.classList.remove("con-hoja");
     setTimeout(function () {
       h.hidden = true;
@@ -1039,6 +1476,8 @@
         var acc = b.getAttribute("data-accion");
         if (acc === "nuevo-evento") return abrirEvento(null);
         if (acc === "nueva-categoria") return abrirCategoria(null);
+        if (acc === "nuevo-stock") return abrirStock(null, false);
+        if (acc === "nuevo-lugar") return abrirStock(null, true);
         if (acc === "subir-portada")
           return elegirFotos(false, 2000, function (d) {
             cambiar(function () {
@@ -1057,6 +1496,7 @@
           });
         }
       }
+      if ((b = t.closest("[data-evento-org]"))) return abrirEvento(b.getAttribute("data-evento-org"), "org");
       if ((b = t.closest("[data-evento]"))) return abrirEvento(b.getAttribute("data-evento"));
     });
     document.addEventListener("keydown", function (e) {
@@ -1079,6 +1519,17 @@
         return abrirItem(p[0], p[1]);
       }
       if ((b = t.closest("[data-item-nuevo]"))) return abrirItem(Number(b.getAttribute("data-item-nuevo")), null);
+      if ((b = t.closest("[data-stock]"))) return abrirStock(Number(b.getAttribute("data-stock")), false);
+      if ((b = t.closest("[data-lugar]"))) return abrirStock(Number(b.getAttribute("data-lugar")), true);
+      if ((b = t.closest("[data-stock-cant]"))) {
+        var sc = b.getAttribute("data-stock-cant").split(":").map(Number);
+        var it0 = estado.stock[sc[0]];
+        var nueva = Math.max(0, Math.min(999, it0.cantidad + sc[1]));
+        if (nueva === it0.cantidad) return;
+        return cambiar(function () {
+          it0.cantidad = nueva;
+        }, it0.nombre + ": ahora tenés " + nueva + ".");
+      }
       if ((b = t.closest("[data-cat-editar]"))) return abrirCategoria(Number(b.getAttribute("data-cat-editar")));
       if ((b = t.closest("[data-foto-mover]"))) {
         var m = b.getAttribute("data-foto-mover").split(":").map(Number);

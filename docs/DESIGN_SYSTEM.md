@@ -72,6 +72,7 @@ Las fotos de la demo son reales, con licencia libre (CC0 o Unsplash): ver `img/d
 - "Próximo evento": foto del espacio, banderines colgando arriba y etiqueta "En N días" en mostaza.
 - Estados (ok #2F7A4A, aviso #A8691B, error #C2412D, info #3B5F9A) siempre con texto, nunca solo color.
 - Editar = hoja lateral en compu, hoja desde abajo en celular. Cada cambio muestra aviso con "Deshacer" (sin confirm/alert).
+- Organización del evento: pestañas "Datos / Organización" dentro de la hoja (más ancha, 620 px). Arriba, cuentas en ciruela (cobrás, organización, te queda en letra a mano). Cada bloque con su color: personal rosa, música y shows cielo, juegos mostaza, lugares salvia. Botones "+ Mozo", "+ DJ"… punteados del color del bloque.
 - Gráfico "Eventos por mes": realizados en vino lisos, reservados en mostaza rayados (se distinguen sin color), leyenda y texto al pasar.
 
 ## Reglas

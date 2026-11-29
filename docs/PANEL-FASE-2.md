@@ -15,7 +15,8 @@ sin cambiar cómo se ve:
 1. Supabase (proyecto appsya, schema propio "salon", RLS en todo). Migración numerada que se pueda
    volver a correr con: salones (id, slug, nombre, dueño_id), ajustes_panel (salon_id, datos jsonb,
    actualizado_en) con la misma forma que estadoInicial() de panel-datos.js, eventos (id, salon_id,
-   fecha, nombre, tipo, cliente, telefono, espacio, turno, invitados, total, sena, estado, notas),
+   fecha, nombre, tipo, cliente, telefono, espacio, turno, invitados, total, sena, estado, notas, org jsonb con personal/shows/juegos/lugares como normalizarOrg()),
+   stock (id, salon_id, nombre, icono, cantidad), lugares (id, salon_id, nombre, icono),
    y un bucket de Storage "salon-fotos" (público para leer, escribir solo el dueño).
 2. Login del dueño con Supabase Auth (email + enlace mágico). admin.html sin sesión → pantalla de
    ingreso. Cada salón ve y edita solo lo suyo.

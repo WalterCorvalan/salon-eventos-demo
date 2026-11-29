@@ -29,7 +29,7 @@
 - **Plan de pagos:** seña + N cuotas (informativo).
 - **3 temas:** claro (quinta), oscuro (party hall), elegante (casamientos).
 - **Franja "Demo · tu marca acá":** se apaga con un ajuste.
-- **Panel del dueño (`admin.html`, chico):** inicio con próximo evento y números del año; historial de eventos (fecha, tipo, invitados, total, cobrado, estado; señado/confirmado bloquea la fecha en la web); precios de cada espacio y de cada opción; agregar, editar, ocultar o borrar opciones y categorías (tarjetas nuevas del cotizador); cambiar portada, galería y fotos de cada espacio. Fase 1: se guarda en el navegador. Fase 2: base de datos y login (`docs/PANEL-FASE-2.md`).
+- **Panel del dueño (`admin.html`, chico):** inicio con próximo evento y números del año; historial de eventos (fecha, tipo, invitados, total, cobrado, estado; señado/confirmado bloquea la fecha en la web); precios de cada espacio y de cada opción; agregar, editar, ocultar o borrar opciones y categorías (tarjetas nuevas del cotizador); cambiar portada, galería y fotos de cada espacio; **organización de cada evento** (personal con nombre, puesto, servicio, horas y pago; sugerencia de 1 mozo cada 20 invitados; DJ, animación, banda, foto y video con horas y pago; juegos propios del stock o alquilados con proveedor y costo, avisando si no alcanza el stock ese día; lugares habilitados como pileta o quincho; cuánto le queda al salón); **stock de juegos y lugares** propios y lista de alquileres que vienen. Fase 1: se guarda en el navegador. Fase 2: base de datos y login (`docs/PANEL-FASE-2.md`).
 
 ## 06 Fuera de alcance (por ahora)
 - Bot de WhatsApp y CRM de consultas (módulo pago futuro).
