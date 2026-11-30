@@ -13,5 +13,7 @@
     "run_worker_first": true,
     "not_found_handling": "none"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Vista previa de cada rama o PR (Workers Builds corre `wrangler preview`, que pide este bloque)
+  "previews": {}
 }
