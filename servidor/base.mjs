@@ -22,9 +22,10 @@ export function crearBase(env) {
 }
 
 function baseSupabase(url, clave) {
+  // Las claves nuevas (sb_secret_…) no son JWT: van solo en "apikey". Las viejas (eyJ…) van también como Bearer.
+  const acceso = clave.startsWith("eyJ") ? { apikey: clave, Authorization: `Bearer ${clave}` } : { apikey: clave };
   const cabeceras = (extra = {}) => ({
-    apikey: clave,
-    Authorization: `Bearer ${clave}`,
+    ...acceso,
     "Accept-Profile": ESQUEMA,
     "Content-Profile": ESQUEMA,
     "Content-Type": "application/json",
@@ -56,6 +57,13 @@ function baseSupabase(url, clave) {
 
   return {
     tipo: "supabase",
+    // Prueba de conexión para /api/plataforma/estado: devuelve el código de error de Supabase (nunca la clave)
+    async probar() {
+      const r = await fetch(`${url}/rest/v1/salones?select=id&limit=1`, { headers: cabeceras() });
+      if (r.ok) return "ok";
+      const d = await r.json().catch(() => ({}));
+      return `error ${r.status} ${d.code || ""} ${String(d.message || d.msg || "").slice(0, 120)}`.trim();
+    },
     salonPorSlug: (slug) => uno(`salones?select=*&slug=eq.${q(slug)}`),
     salonPorEmail: (email) => uno(`salones?select=*&email=eq.${q(email)}`),
     salonPorId: (id) => (/^[0-9a-f-]{36}$/i.test(id) ? uno(`salones?select=*&id=eq.${q(id)}`) : null),
@@ -96,7 +104,7 @@ function baseSupabase(url, clave) {
     async subirFoto(ruta, bytes, tipo) {
       const r = await fetch(`${url}/storage/v1/object/${BUCKET}/${ruta}`, {
         method: "POST",
-        headers: { apikey: clave, Authorization: `Bearer ${clave}`, "Content-Type": tipo, "Cache-Control": "31536000", "x-upsert": "false" },
+        headers: { ...acceso, "Content-Type": tipo, "Cache-Control": "31536000", "x-upsert": "false" },
         body: bytes,
       });
       if (!r.ok) {
