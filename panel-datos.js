@@ -251,9 +251,11 @@
   }
 
   /* Estado inicial del panel: una copia de lo editable de config.js */
-  function estadoInicial(config) {
+  function estadoInicial(config, salon) {
+    config = conSalon(config, salon);
     return {
       version: VERSION,
+      salon: limpiarSalon(salon),
       hero: (config.marca && config.marca.hero && config.marca.hero.imagen) || "",
       espacios: (config.espacios || []).map(function (e) {
         return {
@@ -274,9 +276,11 @@
 
   /* Completa lo que falte (por ejemplo, un espacio nuevo en config.js) */
   function normalizar(config, estado) {
-    var base = estadoInicial(config);
+    var salon = estado && typeof estado === "object" ? estado.salon : null;
+    var base = estadoInicial(config, salon);
     if (!estado || typeof estado !== "object" || estado.version !== VERSION) return base;
     var e = Object.assign({}, base, estado);
+    e.salon = base.salon;
     e.espacios = base.espacios.map(function (b) {
       var g = (estado.espacios || []).filter(function (x) {
         return x && x.id === b.id;
@@ -309,6 +313,194 @@
     return e;
   }
 
+
+  /* ══════════ "Mi salón": datos, portada, estilo, espacios, reglas y seña ══════════
+     Lo que el dueño cambia en la sección "Mi salón" queda en estado.salon y se aplica
+     sobre config.js (en la nube, sobre la plantilla). Todo se recorta y valida acá,
+     así el servidor usa exactamente la misma limpieza. */
+  var TEMAS = ["claro", "oscuro", "elegante"];
+  var COLOR = /^#[0-9a-fA-F]{6}$/;
+  var ICONOS_ESPACIO = ["landmark", "trees", "wine", "waves", "flame", "music", "castle", "tent", "house", "building-2", "armchair", "sun", "star", "heart", "gem", "flower-2"];
+  var ICONOS_TURNO = ["sun", "sunset", "moon", "clock", "star", "coffee"];
+
+  function txt(v, max) {
+    return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  }
+  function entero(v, min, max, porDefecto) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) return porDefecto;
+    return Math.min(max, Math.max(min, n));
+  }
+  function idLimpio(v, prefijo) {
+    var s = String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    return s || idNuevo(prefijo);
+  }
+  function soloDigitos(v, max) {
+    return String(v == null ? "" : v).replace(/\D/g, "").slice(0, max);
+  }
+
+  /* Deja estado.salon con la misma forma siempre (o vacío si no hay nada) */
+  function limpiarSalon(s) {
+    s = s && typeof s === "object" ? s : {};
+    var out = {};
+    var m = s.marca && typeof s.marca === "object" ? s.marca : null;
+    if (m) {
+      var marca = {};
+      [["nombre", 50], ["eslogan", 70], ["ciudad", 50], ["direccion", 100], ["mapaQuery", 120], ["aliasTransferencia", 40]].forEach(function (k) {
+        if (k[0] in m) marca[k[0]] = txt(m[k[0]], k[1]);
+      });
+      if ("whatsapp" in m) marca.whatsapp = soloDigitos(m.whatsapp, 15);
+      if ("instagram" in m) {
+        var ig = txt(m.instagram, 120);
+        var usuario = ig.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "").replace(/[^\w.]/g, "").slice(0, 30);
+        marca.instagram = usuario ? "https://instagram.com/" + usuario : "";
+      }
+      if ("logo" in m) marca.logo = typeof m.logo === "string" ? m.logo.slice(0, 400) : "";
+      if (m.hero && typeof m.hero === "object") {
+        marca.hero = {};
+        [["etiqueta", 40], ["titulo", 40], ["tituloDestacado", 40], ["texto", 260]].forEach(function (k) {
+          if (k[0] in m.hero) marca.hero[k[0]] = txt(m.hero[k[0]], k[1]);
+        });
+      }
+      if (Array.isArray(m.porQue)) {
+        marca.porQue = m.porQue
+          .filter(function (q) { return q && typeof q === "object" && txt(q.titulo, 30); })
+          .slice(0, 4)
+          .map(function (q) {
+            return { icono: /^[a-z0-9-]{2,30}$/.test(q.icono || "") ? q.icono : "sparkles", titulo: txt(q.titulo, 30), texto: txt(q.texto, 50) };
+          });
+      }
+      if (m.colores && typeof m.colores === "object") {
+        marca.colores = {};
+        ["primario", "acento"].forEach(function (k) {
+          if (COLOR.test(m.colores[k] || "")) marca.colores[k] = m.colores[k];
+        });
+      }
+      out.marca = marca;
+    }
+    if (TEMAS.indexOf(s.tema) !== -1) out.tema = s.tema;
+    if (Array.isArray(s.espacios) && s.espacios.length) {
+      var vistos = {};
+      out.espacios = s.espacios
+        .filter(function (e) { return e && typeof e === "object"; })
+        .slice(0, 8)
+        .map(function (e) {
+          var id = idLimpio(e.id, "esp");
+          while (vistos[id]) id = idNuevo("esp");
+          vistos[id] = true;
+          var min = entero(e.min, 1, 2000, 10);
+          var tv = {};
+          var turnos = (Array.isArray(e.turnos) ? e.turnos : [])
+            .filter(function (t) { return t && typeof t === "object"; })
+            .slice(0, 6)
+            .map(function (t) {
+              var tid = idLimpio(t.id, "t");
+              while (tv[tid]) tid = idNuevo("t");
+              tv[tid] = true;
+              return {
+                id: tid,
+                icono: ICONOS_TURNO.indexOf(t.icono) !== -1 ? t.icono : "clock",
+                nombre: txt(t.nombre, 30) || "Turno",
+                horario: txt(t.horario, 40),
+                valor: entero(t.valor, 0, 1000000000, 0),
+              };
+            });
+          if (!turnos.length) turnos = [{ id: "noche", icono: "moon", nombre: "De noche", horario: "", valor: 0 }];
+          return {
+            id: id,
+            icono: ICONOS_ESPACIO.indexOf(e.icono) !== -1 ? e.icono : "landmark",
+            nombre: txt(e.nombre, 50) || "Espacio",
+            descripcion: txt(e.descripcion, 120),
+            min: min,
+            max: Math.max(min, entero(e.max, 1, 5000, min)),
+            precio: { modelo: e.precio && e.precio.modelo === "fijo" ? "fijo" : "por_persona" },
+            turnos: turnos,
+            fotos: (Array.isArray(e.fotos) ? e.fotos : []).filter(function (f) { return typeof f === "string"; }).slice(0, 12),
+          };
+        });
+    }
+    var r = s.reglas && typeof s.reglas === "object" ? s.reglas : null;
+    if (r) {
+      out.reglas = {};
+      if ("recargoFindePct" in r) out.reglas.recargoFindePct = entero(r.recargoFindePct, 0, 100, 0);
+      if ("diasAnticipacionMin" in r) out.reglas.diasAnticipacionMin = entero(r.diasAnticipacionMin, 0, 365, 0);
+      if ("minimoCobro" in r) out.reglas.minimoCobro = entero(r.minimoCobro, 0, 1000000000, 0);
+      if ("personasPorMesa" in r) out.reglas.personasPorMesa = entero(r.personasPorMesa, 1, 30, 10);
+      if (Array.isArray(r.diasFinde)) {
+        out.reglas.diasFinde = r.diasFinde.map(Number).filter(function (d, i, a) { return d >= 0 && d <= 6 && d === Math.round(d) && a.indexOf(d) === i; });
+      }
+      if (Array.isArray(r.feriados)) {
+        out.reglas.feriados = r.feriados.filter(function (f) { return /^\d{4}-\d{2}-\d{2}$/.test(f); }).slice(0, 60);
+      }
+    }
+    var p = s.pagos && typeof s.pagos === "object" ? s.pagos : null;
+    if (p) {
+      out.pagos = {};
+      if (p.sena && typeof p.sena === "object") out.pagos.sena = { activa: p.sena.activa === true, porcentaje: entero(p.sena.porcentaje, 1, 100, 20) };
+      if ("cuotas" in p) out.pagos.cuotas = entero(p.cuotas, 0, 12, 0);
+    }
+    return out;
+  }
+
+  /* La config con lo de "Mi salón" encima (devuelve una copia, no toca la original) */
+  function conSalon(config, salon) {
+    var c = copia(config);
+    var s = limpiarSalon(salon);
+    if (s.marca) {
+      c.marca = c.marca || {};
+      var m = s.marca;
+      Object.keys(m).forEach(function (k) {
+        if (k === "hero") c.marca.hero = Object.assign({}, c.marca.hero || {}, m.hero);
+        else if (k === "colores") c.marca.colores = Object.assign({}, m.colores);
+        else c.marca[k] = m[k];
+      });
+      if (m.nombre) {
+        c.marca.nombreCorto = m.nombre.length > 18 ? m.nombre.split(" ").slice(-1)[0].slice(0, 18) : m.nombre;
+        c.marca.seo = {
+          titulo: m.nombre + (c.marca.eslogan ? " — " + c.marca.eslogan : ""),
+          descripcion: (c.marca.hero && c.marca.hero.texto) || (c.marca.seo && c.marca.seo.descripcion) || "",
+        };
+      }
+    }
+    if (s.tema) c.tema = s.tema;
+    if (s.espacios) {
+      c.espacios = s.espacios.map(function (e) {
+        return copia(e);
+      });
+    }
+    if (s.reglas) c.reglas = Object.assign({}, c.reglas || {}, s.reglas);
+    if (s.pagos) {
+      c.pagos = Object.assign({}, c.pagos || {}, s.pagos);
+      if (s.pagos.sena) c.pagos.sena = Object.assign({}, (config.pagos && config.pagos.sena) || {}, s.pagos.sena);
+    }
+    return c;
+  }
+
+  /* Recorre todas las fotos del estado (para validarlas en el servidor o subir las del navegador) */
+  function fotosDe(estado, fn) {
+    if (!estado || typeof estado !== "object") return;
+    if (typeof estado.hero === "string") estado.hero = fn(estado.hero);
+    (estado.espacios || []).forEach(function (e) {
+      if (Array.isArray(e.fotos)) e.fotos = e.fotos.map(fn).filter(Boolean);
+    });
+    if (Array.isArray(estado.galeria)) {
+      estado.galeria = estado.galeria.filter(function (f) {
+        if (!f || typeof f !== "object") return false;
+        f.src = fn(f.src);
+        f.alt = txt(f.alt, 70);
+        f.categoria = txt(f.categoria, 30);
+        return !!f.src;
+      });
+    }
+    var s = estado.salon;
+    if (s && s.marca && "logo" in s.marca) s.marca.logo = fn(s.marca.logo) || "";
+    if (s && Array.isArray(s.espacios)) {
+      s.espacios.forEach(function (e) {
+        if (Array.isArray(e.fotos)) e.fotos = e.fotos.map(fn).filter(Boolean);
+      });
+    }
+  }
+
   function eventoBloquea(ev) {
     return BLOQUEAN.indexOf(ev.estado) !== -1;
   }
@@ -316,6 +508,10 @@
   /* Aplica lo del panel sobre la config (la modifica y la devuelve) */
   function aplicar(config, estado) {
     var e = normalizar(config, estado);
+    var conDatos = conSalon(config, e.salon);
+    Object.keys(conDatos).forEach(function (k) {
+      config[k] = conDatos[k];
+    });
     if (e.hero && config.marca && config.marca.hero) config.marca.hero.imagen = e.hero;
     (config.espacios || []).forEach(function (esp) {
       var g = e.espacios.filter(function (x) {
@@ -436,6 +632,12 @@
     idNuevo: idNuevo,
     eventosDemo: eventosDemo,
     estadoInicial: estadoInicial,
+    limpiarSalon: limpiarSalon,
+    conSalon: conSalon,
+    fotosDe: fotosDe,
+    TEMAS: TEMAS,
+    ICONOS_ESPACIO: ICONOS_ESPACIO,
+    ICONOS_TURNO: ICONOS_TURNO,
     normalizar: normalizar,
     aplicar: aplicar,
     eventoBloquea: eventoBloquea,
@@ -448,7 +650,7 @@
   else raiz.PanelDatos = API;
 
   /* En la web: aplicar lo que el dueño guardó en el panel (fase 1, este navegador) */
-  if (typeof window !== "undefined" && typeof SALON_CONFIG !== "undefined" && !window.ES_PANEL) {
+  if (typeof window !== "undefined" && typeof SALON_CONFIG !== "undefined" && !window.ES_PANEL && !window.SALON_NUBE) {
     try {
       var guardado = localStorage.getItem(CLAVE);
       if (guardado) aplicar(SALON_CONFIG, JSON.parse(guardado));

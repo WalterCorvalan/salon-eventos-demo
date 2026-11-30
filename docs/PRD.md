@@ -31,16 +31,18 @@
 - **Franja "Demo · tu marca acá":** se apaga con un ajuste.
 - **Panel del dueño (`admin.html`, chico):** inicio con próximo evento y números del año; historial de eventos (fecha, tipo, invitados, total, cobrado, estado; señado/confirmado bloquea la fecha en la web); precios de cada espacio y de cada opción; agregar, editar, ocultar o borrar opciones y categorías (tarjetas nuevas del cotizador); cambiar portada, galería y fotos de cada espacio; **organización de cada evento** (personal con nombre, puesto, servicio, horas y pago; sugerencia de 1 mozo cada 20 invitados; DJ, animación, banda, foto y video con horas y pago; juegos propios del stock o alquilados con proveedor y costo, avisando si no alcanza el stock ese día; lugares habilitados como pileta o quincho; cuánto le queda al salón); **stock de juegos y lugares** propios y lista de alquileres que vienen. Fase 1: se guarda en el navegador. Fase 2: base de datos y login (`docs/PANEL-FASE-2.md`).
 
+- **Plataforma (fase 2, venta automática):** el dueño se registra solo en `/registro` (14 días gratis, sin tarjeta), su web queda online al instante en `/<salon>/` con la plantilla, y desde su panel configura todo: **Mi salón** (nombre, WhatsApp, dirección, Instagram, portada y textos, estilo y colores, logo, espacios con capacidad y turnos, recargo de finde, anticipación, mínimo, seña y cuotas), fotos, precios y opciones. Conecta **su** Mercado Pago para cobrar señas (la seña pagada aparece sola como evento "Señado" y bloquea la fecha). Paga el plan con suscripción de Mercado Pago. Datos de cada salón separados.
+
 ## 06 Fuera de alcance (por ahora)
 - Bot de WhatsApp y CRM de consultas (módulo pago futuro).
 - Fechas ocupadas desde Google Sheets o el panel central (hoy se cargan en `config.js`).
-- Panel con usuario y contraseña, guardado en la nube (fase 2).
+- Recuperar la contraseña por email (hoy: "escribinos por WhatsApp").
+- Dominio propio por salón (hoy: `/<salon>/` dentro del dominio de la plataforma).
 - Login de clientes, reservas confirmadas automáticamente.
 
 ## 07 Modelo de negocio
-- Puesta en marcha: USD 120–200 por única vez (marca, fotos, precios y dominio).
-- Mantenimiento: USD 10–15 por mes (hosting, cambios de precios y fechas, soporte).
-- Extra futuro Bot + CRM: +USD 15–25 por mes.
+- Abono mensual fijo: **ARS 49.900/mes** (Walter, 29/11/2026), 14 días gratis, sin costo de instalación y sin comisión por evento.
+- Extra futuro Bot + CRM: a definir.
 
 ## 08 Métricas de éxito
 - 3 salones pagos en los primeros 3 meses.

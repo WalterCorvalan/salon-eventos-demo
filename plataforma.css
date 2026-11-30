@@ -1,0 +1,439 @@
+/* ══════════════════════════════════════════════════════════════
+   Registro, ingreso y avisos de la plataforma. Mismo lenguaje que
+   la web y el panel (decoradora de eventos): papel, vino, terracota,
+   letra a mano y banderines. Primero celular.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --fondo: #fbf4ea;
+  --superficie: #fffdf9;
+  --suave: #f6e8da;
+  --borde: #ecdccb;
+  --texto: #2b201d;
+  --apagado: #75655c;
+  --tenue: #a08f83;
+  --primario: #7a2e45;
+  --acento: #cf6a3f;
+  --tinta: #3b1e2a;
+  --rosa: #e3958d;
+  --rosa-suave: #f9dfd8;
+  --salvia: #84a074;
+  --salvia-suave: #e1ead6;
+  --mostaza: #d9a23a;
+  --mostaza-suave: #f8e7bf;
+  --cielo: #7fa9c4;
+  --cielo-suave: #dde9f0;
+  --error: #c2412d;
+  --ok: #2f7a4a;
+  --titulo: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
+  --cuerpo: "Manrope", system-ui, sans-serif;
+  --mano: "Caveat", "Manrope", cursive;
+  --banderin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cpath d='M0 2Q18 7 36 2' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 4.2 18 28 33 4.2Q18 8.6 3 4.2z'/%3E%3C/svg%3E");
+  --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body.pla {
+  min-height: 100vh;
+  background: var(--fondo) var(--papel);
+  color: var(--texto);
+  font: 500 15px/1.5 var(--cuerpo);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2 {
+  font-family: var(--titulo);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.ico {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+.ico .duo {
+  opacity: 0.25;
+}
+
+/* ── Estructura: foto + formulario ── */
+.pla-marco {
+  display: grid;
+  min-height: 100vh;
+}
+.pla-foto {
+  position: relative;
+  min-height: 230px;
+  padding: 22px 18px 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff8ef;
+  background: linear-gradient(180deg, rgba(31, 12, 20, 0.25), rgba(31, 12, 20, 0.82)), url("img/demo/hero.webp") center / cover, var(--tinta);
+  overflow: hidden;
+}
+.pla-foto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, var(--rosa) 0 30px, var(--mostaza) 30px 60px, var(--salvia) 60px 90px, var(--cielo) 90px 120px, var(--acento) 120px 150px);
+  -webkit-mask: var(--banderin) 0 0 / 30px 26px repeat-x;
+  mask: var(--banderin) 0 0 / 30px 26px repeat-x;
+}
+.pla-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-family: var(--titulo);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.pla-logo span {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 46% 54% 50% 50% / 54% 46% 54% 46%;
+  background: var(--acento);
+  color: #fff;
+}
+.pla-foto h1 {
+  font-size: clamp(36px, 9vw, 64px);
+  margin-top: 26px;
+}
+.pla-foto h1 em {
+  font-family: var(--mano);
+  font-style: normal;
+  font-weight: 700;
+  color: #ffc9a6;
+  letter-spacing: 0;
+}
+.pla-beneficios {
+  display: none;
+  list-style: none;
+  padding: 0;
+  gap: 10px;
+  margin-top: 28px;
+}
+.pla-beneficios li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  color: #fff3e6;
+}
+.pla-beneficios li > span:first-child {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 46% 54% 50% 50% / 54% 46% 54% 46%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffd9bf;
+}
+.pla-beneficios b {
+  display: block;
+  color: #fff;
+}
+.pla-precio {
+  display: none;
+  align-self: flex-start;
+  margin-top: 26px;
+  padding: 10px 16px;
+  border-radius: 18px 14px 20px 12px;
+  background: var(--mostaza-suave);
+  color: #5a3a10;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+.pla-precio b {
+  font-family: var(--titulo);
+  font-size: 22px;
+}
+.pla-lado {
+  position: relative;
+  margin-top: -34px;
+  padding: 0 14px 40px;
+}
+.pla-tarjeta {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 26px 20px 24px;
+  border-radius: 30px;
+  background: var(--superficie);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 70px -40px rgba(59, 30, 42, 0.55);
+}
+.pla-sobre {
+  font-family: var(--mano);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--acento);
+  line-height: 1;
+}
+.pla-tarjeta h2 {
+  font-size: clamp(28px, 7vw, 38px);
+  margin: 6px 0 6px;
+}
+.pla-tarjeta > p {
+  color: var(--apagado);
+}
+
+/* ── Formulario ── */
+.pla-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+.pla-campo {
+  display: grid;
+  gap: 6px;
+}
+.pla-campo > span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--apagado);
+}
+.pla-campo input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--borde);
+  background: var(--fondo);
+  font-size: 16px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pla-campo input:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primario) 14%, transparent);
+  background: #fff;
+}
+.pla-campo input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.pla-campo small {
+  color: var(--tenue);
+  font-size: 12.5px;
+}
+.pla-campo small.pla-error {
+  color: var(--error);
+  font-weight: 700;
+}
+.pla-dos {
+  display: grid;
+  gap: 14px;
+}
+.pla-url {
+  display: flex;
+  align-items: center;
+  border-radius: 16px;
+  border: 1.5px solid var(--borde);
+  background: var(--fondo);
+  overflow: hidden;
+}
+.pla-url:focus-within {
+  border-color: var(--primario);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primario) 14%, transparent);
+}
+.pla-url i {
+  font-style: normal;
+  padding-left: 14px;
+  color: var(--tenue);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.pla-url input {
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-left: 2px;
+  background: transparent !important;
+}
+.pla-ver {
+  position: relative;
+}
+.pla-ver button {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--suave);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pla-acepto {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  color: var(--apagado);
+  cursor: pointer;
+}
+.pla-acepto input {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--primario);
+  flex-shrink: 0;
+}
+.pla-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acento);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 14px 26px -14px var(--acento);
+  transition: transform 0.15s, filter 0.15s;
+}
+.pla-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.pla-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+.pla-aviso {
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--error) 10%, #fff);
+  color: var(--error);
+}
+.pla-aviso.info {
+  background: var(--cielo-suave);
+  color: #2f5068;
+}
+.pla-pie {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--apagado);
+}
+.pla-pie a {
+  color: var(--primario);
+  font-weight: 800;
+}
+.pla-sello {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--tenue);
+}
+.pla-sello span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Página simple (pausada) ── */
+.pla-simple {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.pla-centro {
+  text-align: center;
+  padding-top: 46px;
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.pla-centro h1 {
+  font-size: clamp(32px, 8vw, 48px);
+}
+.pla-centro p {
+  color: var(--apagado);
+  max-width: 42ch;
+}
+.pla-banderines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, var(--rosa) 0 30px, var(--mostaza) 30px 60px, var(--salvia) 60px 90px, var(--cielo) 90px 120px, var(--acento) 120px 150px);
+  -webkit-mask: var(--banderin) 0 0 / 30px 26px repeat-x;
+  mask: var(--banderin) 0 0 / 30px 26px repeat-x;
+}
+
+@media (min-width: 640px) {
+  .pla-dos {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pla-tarjeta {
+    padding: 34px 32px 30px;
+  }
+}
+@media (min-width: 1024px) {
+  .pla-marco {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .pla-foto {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 34px 52px 52px;
+    justify-content: flex-start;
+  }
+  .pla-foto h1 {
+    margin-top: auto;
+  }
+  .pla-beneficios,
+  .pla-precio {
+    display: grid;
+  }
+  .pla-precio {
+    display: block;
+  }
+  .pla-lado {
+    margin: 0;
+    padding: 56px 40px;
+    display: grid;
+    align-items: center;
+  }
+  .pla-tarjeta {
+    width: 100%;
+  }
+}

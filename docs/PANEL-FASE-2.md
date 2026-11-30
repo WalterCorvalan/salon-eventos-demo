@@ -1,3 +1,11 @@
+# Panel del salón · fase 2 — HECHA (30/11/2026)
+
+La fase 2 ya está en el código: plataforma con alta automática, panel guardando en Supabase, "Mi salón", suscripción y señas con el Mercado Pago de cada salón. Ver `docs/ARCHITECTURE.md` (§01, §04 y §06) y `docs/PUBLICAR-FASE-2.md`.
+
+Diferencias con el plan original de abajo: el panel se guarda como un solo documento por salón (`salon.salones.datos`, misma forma que `estadoInicial()`) en lugar de tablas separadas, el login es propio (email + contraseña, cookie firmada) en vez de Supabase Auth, y las señas se guardan en `salon.senas`.
+
+---
+
 # Panel del salón · fase 2 (base de datos)
 
 Hoy (fase 1) el panel (`admin.html`) guarda todo **en el navegador** del dueño (`localStorage`, clave `salon-panel-v1`) y la web lo toma de ahí con `panel-datos.js`. Sirve para mostrar y vender, pero:

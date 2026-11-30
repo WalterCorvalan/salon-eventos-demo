@@ -1,4 +1,6 @@
-# Salón Eventos · plantilla para salones y quintas
+# Salón Eventos · plataforma para salones y quintas
+
+**Venta automática (fase 2):** cada salón se registra solo en `/registro` (14 días gratis), su web queda en `/<salon>/` y la maneja desde `/<salon>/admin` (datos, estilo, espacios, precios, fotos, eventos, Mercado Pago para señas y el plan de ARS 49.900/mes). Puesta en marcha: [`docs/PUBLICAR-FASE-2.md`](docs/PUBLICAR-FASE-2.md). La demo "Salón Aurora" sigue en `/`.
 
 Web lista para cualquier salón de fiestas, quinta o party hall, con **cotizador en vivo**, **calendario de fechas ocupadas**, envío del presupuesto por **WhatsApp** y **seña con Mercado Pago**. La demo usa un salón ficticio, "Salón Aurora".
 
@@ -47,7 +49,7 @@ Demo en vivo: Worker `salon-eventos` (https://salon-eventos.waltercorvalan505.wo
 8. Registrar en el panel: abono mensual, fecha de alta, dominio y vencimiento.
 
 ## Panel del dueño
-`admin.html` (en la demo: "Ver el panel del dueño" en la franja de arriba). Inicio con el próximo evento y números del año, historial de eventos con su organización (mozos, DJ, shows, juegos propios o alquilados, pileta y otros lugares, y cuánto queda), stock de juegos y lugares, precios y opciones del cotizador (agregar tarjetas nuevas, ocultar, borrar) y fotos de la web. Hoy guarda en el navegador del dueño; la fase 2 (base de datos + login) está en `docs/PANEL-FASE-2.md`.
+`admin.html` (en la demo: "Ver el panel del dueño" en la franja de arriba). Inicio con el próximo evento y números del año, historial de eventos con su organización (mozos, DJ, shows, juegos propios o alquilados, pileta y otros lugares, y cuánto queda), stock de juegos y lugares, precios y opciones del cotizador (agregar tarjetas nuevas, ocultar, borrar) y fotos de la web. En la demo guarda en el navegador; en cada salón real guarda en Supabase (ver `docs/ARCHITECTURE.md`).
 
 ## Mantenimiento
 - Nueva fecha reservada → agregarla en `fechasOcupadas` y hacer push (Netlify publica solo).
