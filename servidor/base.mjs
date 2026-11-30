@@ -22,9 +22,10 @@ export function crearBase(env) {
 }
 
 function baseSupabase(url, clave) {
+  // Las claves nuevas (sb_secret_…) no son JWT: van solo en "apikey". Las viejas (eyJ…) van también como Bearer.
+  const acceso = clave.startsWith("eyJ") ? { apikey: clave, Authorization: `Bearer ${clave}` } : { apikey: clave };
   const cabeceras = (extra = {}) => ({
-    apikey: clave,
-    Authorization: `Bearer ${clave}`,
+    ...acceso,
     "Accept-Profile": ESQUEMA,
     "Content-Profile": ESQUEMA,
     "Content-Type": "application/json",
@@ -103,7 +104,7 @@ function baseSupabase(url, clave) {
     async subirFoto(ruta, bytes, tipo) {
       const r = await fetch(`${url}/storage/v1/object/${BUCKET}/${ruta}`, {
         method: "POST",
-        headers: { apikey: clave, Authorization: `Bearer ${clave}`, "Content-Type": tipo, "Cache-Control": "31536000", "x-upsert": "false" },
+        headers: { ...acceso, "Content-Type": tipo, "Cache-Control": "31536000", "x-upsert": "false" },
         body: bytes,
       });
       if (!r.ok) {
