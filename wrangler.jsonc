@@ -1,6 +1,7 @@
 // Publicación en Cloudflare Workers (plan gratis).
-// Workers & Pages → Create → Import a repository → este repo. Sin build command.
-// Deploy command: npx wrangler deploy
+// Workers & Pages → este repo. Sin build command. Deploy command: npx wrangler deploy
+// Secretos (Settings → Variables and Secrets): ver docs/ARCHITECTURE.md (SUPABASE_SECRET_KEY,
+// PLATAFORMA_MP_TOKEN, PLATAFORMA_PASSWORD; MP_ACCESS_TOKEN solo para la seña de la demo).
 {
   "name": "salon-eventos",
   "main": "worker.js",
@@ -9,7 +10,14 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": true,
     "not_found_handling": "none"
-  }
+  },
+  "observability": { "enabled": true },
+  // Dirección pública del proyecto appsya de Supabase (no es secreta). La clave va como secreto.
+  // No borrar las variables cargadas a mano en el panel de Cloudflare al publicar.
+  "keep_vars": true,
+  "vars": { "SUPABASE_URL": "https://gkrdvdhmvlpwhkptswdc.supabase.co" },
+  // Vista previa de cada rama o PR (Workers Builds corre `wrangler preview`, que pide este bloque)
+  "previews": {}
 }

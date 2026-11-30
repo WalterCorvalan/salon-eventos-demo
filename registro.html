@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creá la web de tu salón · 14 días gratis</title>
+  <meta name="description" content="La web de tu salón de eventos con cotizador online, WhatsApp y seña con Mercado Pago. Lista en minutos, 14 días gratis." />
+  <meta name="theme-color" content="#3b1e2a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="plataforma.css" />
+</head>
+<body class="pla">
+  <div class="pla-marco">
+    <aside class="pla-foto">
+      <a class="pla-logo" href="/"><span data-ico="sparkles"></span>Salón Eventos</a>
+      <h1>La web de tu salón, <em>lista hoy</em></h1>
+      <ul class="pla-beneficios">
+        <li><span data-ico="calendar-heart"></span><span><b>Cotizador en vivo</b>Tu cliente elige fecha, turno, invitados y extras, y ve el total al instante.</span></li>
+        <li><span data-ico="message-circle"></span><span><b>Presupuestos armados a tu WhatsApp</b>Nada de contestar "¿cuánto sale?" mil veces.</span></li>
+        <li><span data-ico="credit-card"></span><span><b>Seña con tu Mercado Pago</b>La plata va directo a tu cuenta y la fecha se bloquea sola.</span></li>
+        <li><span data-ico="layout-dashboard"></span><span><b>Tu panel</b>Fotos, precios, espacios, eventos y organización, desde el celu.</span></li>
+      </ul>
+      <p class="pla-precio"><b id="precio">$49.900</b> por mes · 14 días gratis, sin tarjeta</p>
+    </aside>
+
+    <main class="pla-lado">
+      <section class="pla-tarjeta">
+        <p class="pla-sobre">Empezá gratis</p>
+        <h2>Creá la web de tu salón</h2>
+        <p>En 1 minuto queda online con fotos y precios de ejemplo. Después la ajustás a tu gusto desde el panel.</p>
+
+        <form class="pla-form" id="form-registro" novalidate>
+          <div class="pla-aviso info" id="aviso-cerrado" hidden></div>
+          <label class="pla-campo"><span>Nombre del salón</span><input name="nombre" autocomplete="organization" maxlength="50" placeholder="Ej.: Quinta Los Aromos" required /></label>
+          <label class="pla-campo"><span>Dirección de tu web</span>
+            <span class="pla-url"><i id="url-base">salon-eventos…/</i><input name="slug" maxlength="30" autocapitalize="off" spellcheck="false" placeholder="quinta-los-aromos" /></span>
+            <small>Letras, números y guiones. La podés compartir en Instagram y WhatsApp.</small>
+          </label>
+          <div class="pla-dos">
+            <label class="pla-campo"><span>Ciudad</span><input name="ciudad" maxlength="50" autocomplete="address-level2" placeholder="Ej.: Córdoba" /></label>
+            <label class="pla-campo"><span>WhatsApp</span><input name="whatsapp" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="5493511234567" required /><small>Con 549 y la característica</small></label>
+          </div>
+          <label class="pla-campo"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="vos@tusalon.com" required /></label>
+          <label class="pla-campo pla-ver"><span>Contraseña para tu panel</span><input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" placeholder="8 caracteres o más" required /><button type="button" data-ver>Ver</button></label>
+          <label class="pla-acepto"><input type="checkbox" name="acepto" /><span>Acepto las condiciones: 14 días gratis y después <b id="precio-2">$49.900</b> por mes con Mercado Pago. Sin permanencia: lo cancelás cuando quieras.</span></label>
+          <div class="pla-aviso" id="aviso" role="alert" hidden></div>
+          <button class="pla-btn" type="submit" id="btn">Crear mi web gratis</button>
+        </form>
+        <p class="pla-pie">¿Ya tenés tu salón? <a href="/ingresar">Ingresá</a> · <a href="/">Ver la demo</a></p>
+        <p class="pla-sello"><span data-ico="lock">Tus datos, solo tuyos</span><span data-ico="hand-coins">Sin comisión por evento</span></p>
+      </section>
+    </main>
+  </div>
+  <script src="iconos.js"></script>
+  <script src="plataforma.js"></script>
+</body>
+</html>

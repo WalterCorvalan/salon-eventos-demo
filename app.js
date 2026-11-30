@@ -192,7 +192,9 @@
         "</span>";
     }
     if (d.verPanel !== false) html += '<a class="demo-panel" href="admin.html">Ver el panel del dueño</a>';
-    if (d.whatsappVendedor) {
+    if (d.registro !== false) {
+      html += '<a class="demo-cta" href="/registro">Crear la de mi salón gratis</a>';
+    } else if (d.whatsappVendedor) {
       html += '<a class="demo-cta" target="_blank" rel="noopener" href="' + esc(linkWa(d.whatsappVendedor, "Hola! Vi la demo de la web para salones de eventos y la quiero para mi salón.")) + '">Lo quiero para mi salón</a>';
     }
     f.innerHTML = html;
@@ -585,7 +587,7 @@
     btn.disabled = true;
     btn.innerHTML = "Generando el link de pago…";
     aviso("");
-    fetch("/api/crear-pago", {
+    fetch("api/crear-pago", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ seleccion: sel }),
@@ -605,7 +607,9 @@
           window.location.href = r.datos.init_point;
           return;
         }
-        if (r.datos.codigo === "sin_token" || r.status === 404) {
+        if (r.datos.codigo === "sin_token_salon") {
+          aviso(esc(r.datos.error), "info");
+        } else if (r.datos.codigo === "sin_token" || r.status === 404) {
           aviso("<strong>Modo demo:</strong> acá se abre Mercado Pago para pagar la seña de " + pesos(resultado.sena) + ". Se activa con la cuenta de Mercado Pago del salón.", "info");
         } else {
           aviso(esc(r.datos.error || "No pudimos generar el pago. Probá de nuevo o escribinos por WhatsApp."), "error");

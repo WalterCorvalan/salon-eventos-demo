@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ingresar al panel de tu salón</title>
+  <meta name="theme-color" content="#3b1e2a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="plataforma.css" />
+</head>
+<body class="pla">
+  <div class="pla-marco">
+    <aside class="pla-foto">
+      <a class="pla-logo" href="/"><span data-ico="sparkles"></span>Salón Eventos</a>
+      <h1>Hola de nuevo, <em>¡a organizar!</em></h1>
+      <ul class="pla-beneficios">
+        <li><span data-ico="calendar-heart"></span><span><b>Tus eventos</b>Lo que viene, lo cobrado y lo que falta.</span></li>
+        <li><span data-ico="clipboard-list"></span><span><b>Organización</b>Mozos, DJ, juegos y lugares de cada fiesta.</span></li>
+        <li><span data-ico="tag"></span><span><b>Precios y fotos</b>Cambiás algo y tu web ya lo muestra.</span></li>
+      </ul>
+    </aside>
+
+    <main class="pla-lado">
+      <section class="pla-tarjeta">
+        <p class="pla-sobre">Panel del salón</p>
+        <h2>Ingresá</h2>
+        <form class="pla-form" id="form-ingresar" novalidate>
+          <label class="pla-campo"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="120" required /></label>
+          <label class="pla-campo pla-ver"><span>Contraseña</span><input name="password" type="password" autocomplete="current-password" maxlength="200" required /><button type="button" data-ver>Ver</button></label>
+          <div class="pla-aviso" id="aviso" role="alert" hidden></div>
+          <button class="pla-btn" type="submit" id="btn">Entrar a mi panel</button>
+        </form>
+        <p class="pla-pie">¿Todavía no tenés tu web? <a href="/registro">Creala gratis</a></p>
+        <p class="pla-pie"><a id="olvide" href="https://wa.me/5493856865979?text=Hola!%20Me%20olvid%C3%A9%20la%20contrase%C3%B1a%20del%20panel%20de%20mi%20sal%C3%B3n" target="_blank" rel="noopener">¿Te olvidaste la contraseña? Escribinos</a></p>
+      </section>
+    </main>
+  </div>
+  <script src="iconos.js"></script>
+  <script src="plataforma.js"></script>
+</body>
+</html>
