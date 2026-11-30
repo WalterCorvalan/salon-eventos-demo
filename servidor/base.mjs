@@ -56,6 +56,13 @@ function baseSupabase(url, clave) {
 
   return {
     tipo: "supabase",
+    // Prueba de conexión para /api/plataforma/estado: devuelve el código de error de Supabase (nunca la clave)
+    async probar() {
+      const r = await fetch(`${url}/rest/v1/salones?select=id&limit=1`, { headers: cabeceras() });
+      if (r.ok) return "ok";
+      const d = await r.json().catch(() => ({}));
+      return `error ${r.status} ${d.code || ""} ${String(d.message || d.msg || "").slice(0, 120)}`.trim();
+    },
     salonPorSlug: (slug) => uno(`salones?select=*&slug=eq.${q(slug)}`),
     salonPorEmail: (email) => uno(`salones?select=*&email=eq.${q(email)}`),
     salonPorId: (id) => (/^[0-9a-f-]{36}$/i.test(id) ? uno(`salones?select=*&id=eq.${q(id)}`) : null),

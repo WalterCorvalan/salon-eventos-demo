@@ -99,7 +99,7 @@ export async function atender(request, env) {
   if (p === "/api/mp/sena") return PL.webhookSena(request, env, url);
   if (p === "/api/plataforma/mp-webhook") return PL.webhookPlan(request, env, url);
   if (p === "/api/plataforma/salones") return PL.listado(request, env);
-  if (p === "/api/plataforma/estado") return PL.json({ alta: !!crearBase(env), pagos: !!env.PLATAFORMA_MP_TOKEN, dias_prueba: PL.DIAS_PRUEBA, precio: Number(env.PLAN_PRECIO) || 49900 });
+  if (p === "/api/plataforma/estado") return PL.json({ alta: !!crearBase(env), base: (await crearBase(env)?.probar?.()) || null, pagos: !!env.PLATAFORMA_MP_TOKEN, dias_prueba: PL.DIAS_PRUEBA, precio: Number(env.PLAN_PRECIO) || 49900 });
   if (p.startsWith("/api/")) return PL.json({ error: "No existe" }, 404);
 
   // Fotos de la base en memoria (solo para probar en la compu)
