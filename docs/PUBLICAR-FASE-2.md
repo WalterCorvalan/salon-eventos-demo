@@ -8,7 +8,7 @@ Todo el código ya está. Falta conectar las cuentas (una sola vez):
    - `SUPABASE_URL` = la URL del proyecto AppsYa (Project Settings → Data API).
    - `SUPABASE_SECRET_KEY` = la clave secreta (Project Settings → API Keys → *secret* o *service_role*).
    - `PLATAFORMA_MP_TOKEN` = Access Token de producción de la cuenta de Mercado Pago de Walter.
-   - `PLATAFORMA_PASSWORD` = una contraseña larga para ver la lista de salones.
+   - `PLATAFORMA_PASSWORD` = una contraseña de 12 letras o más para ver la lista de salones (si es más corta, la lista queda apagada).
 3. **Mercado Pago (cuenta de Walter)** → Tus integraciones → la app → Webhooks → URL
    `https://salon-eventos.waltercorvalan505.workers.dev/api/plataforma/mp-webhook`, evento *Planes y suscripciones*.
 4. Probar: crear un salón en `/registro`, cambiar algo en el panel, abrir `/<salon>/` y ver el cambio.

@@ -462,7 +462,8 @@ export async function listado(request, env) {
   const enviada = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
   const h = async (v) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(v))));
   const [a, c] = await Promise.all([h(enviada), h(clave || S.azar(8))]);
-  if (!clave || !base || a.some((x, i) => x !== c[i])) return error(401, "No autorizado");
+  // Con una contraseña corta (fácil de adivinar) la lista queda apagada.
+  if (!clave || String(clave).length < 12 || !base || a.some((x, i) => x !== c[i])) return error(401, "No autorizado");
   const salones = await base.listarSalones();
   return json({ total: salones.length, salones });
 }
