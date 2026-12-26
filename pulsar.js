@@ -51,6 +51,7 @@
     if (!el || !el.closest) return null;
     var b = el.closest(BOTONES);
     if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return null;
+    if (b.closest('[data-cerrando]')) return null; // ventana que se está cerrando (copia sin vida)
     return b;
   }
 
