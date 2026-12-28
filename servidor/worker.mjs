@@ -55,7 +55,7 @@ async function webSalon(request, env, url, salon, resto) {
   if (resto === "" || resto === "index.html") {
     if (!PL.activa(salon)) {
       return pagina(salon.nombre, `<p class="pla-sobre">Volvemos pronto</p><h1>${escHtml(salon.nombre)}</h1><p>La web de este salón está en pausa por unos días. Mientras tanto podés escribirle directo.</p>` +
-        (salon.whatsapp ? `<a class="pla-btn" href="https://wa.me/${escHtml(salon.whatsapp)}" rel="noopener">Escribir por WhatsApp</a>` : ""), 200);
+        (salon.whatsapp ? `<a class="pla-btn wa" href="https://wa.me/${escHtml(salon.whatsapp)}" rel="noopener">Escribir por WhatsApp</a>` : ""), 200);
     }
     const r = await asset(env, request, "/");
     return new Response(r.body, { status: r.status, headers: { ...HTML, "Cache-Control": "no-cache" } });
