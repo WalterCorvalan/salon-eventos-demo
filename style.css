@@ -2067,3 +2067,7 @@ body {
 [data-tema="oscuro"] .opc-total {
   color: var(--tono);
 }
+
+/* WhatsApp: todo lo que abre WhatsApp va en verde WhatsApp y con su logo (regla de Walter, 28/12/2026) */
+.demo-cta.wa { display: inline-flex; align-items: center; gap: 6px; background: var(--wa); color: #fff; }
+.pie-col a.pie-wa svg { color: var(--wa); }

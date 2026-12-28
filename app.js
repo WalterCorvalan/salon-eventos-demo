@@ -120,7 +120,7 @@
     var waPie = linkWa(m.whatsapp, "Hola, quiero consultar disponibilidad en " + m.nombre);
     $("pie-datos").innerHTML =
       '<div class="pie-col"><span class="pie-titulo">Visitanos</span><p>' + esc(m.direccion) + "</p></div>" +
-      '<div class="pie-col"><span class="pie-titulo">Escribinos</span><a href="' + esc(waPie) + '" target="_blank" rel="noopener">WhatsApp ' + ico("arrow-up-right") + "</a>" +
+      '<div class="pie-col"><span class="pie-titulo">Escribinos</span><a class="pie-wa" href="' + esc(waPie) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#ico-wa"/></svg>WhatsApp</a>" +
       (m.instagram ? '<a href="' + esc(m.instagram) + '" target="_blank" rel="noopener">Instagram ' + ico("arrow-up-right") + "</a>" : "") + "</div>" +
       '<div class="pie-col"><span class="pie-titulo">Tu fecha</span><a href="#cotizador">Armá tu presupuesto ' + ico("arrow-right") + "</a></div>";
     $("pie-legal").textContent = "© " + new Date().getFullYear() + " " + m.nombre + " · " + m.ciudad;
@@ -195,7 +195,7 @@
     if (d.registro !== false) {
       html += '<a class="demo-cta" href="/registro">Crear la de mi salón gratis</a>';
     } else if (d.whatsappVendedor) {
-      html += '<a class="demo-cta" target="_blank" rel="noopener" href="' + esc(linkWa(d.whatsappVendedor, "Hola! Vi la demo de la web para salones de eventos y la quiero para mi salón.")) + '">Lo quiero para mi salón</a>';
+      html += '<a class="demo-cta wa" target="_blank" rel="noopener" href="' + esc(linkWa(d.whatsappVendedor, "Hola! Vi la demo de la web para salones de eventos y la quiero para mi salón.")) + '"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#ico-wa"/></svg>Lo quiero para mi salón</a>';
     }
     f.innerHTML = html;
     f.addEventListener("click", function (e) {

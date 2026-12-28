@@ -1656,7 +1656,7 @@
       '<a class="pnl-web-url" href="' + esc(linkWeb()) + '" target="_blank" rel="noopener">' + esc(linkWeb().replace(/^https?:\/\//, "")) + "</a></div>" +
       '<div class="pnl-web-acc">' +
       '<button type="button" class="pnl-btn claro" data-salon="copiar">' + ico("copy") + "Copiar</button>" +
-      '<a class="pnl-btn claro" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Mirá nuestro salón y armá tu presupuesto online: " + linkWeb()) + '">' + ico("message-circle") + "Compartir</a>" +
+      '<a class="pnl-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Mirá nuestro salón y armá tu presupuesto online: " + linkWeb()) + '">Compartir</a>" +
       '<a class="pnl-btn claro" href="' + esc(linkWeb()) + '" target="_blank" rel="noopener">' + ico("external-link") + "Ver</a>" +
       "</div></section>";
 
@@ -1753,7 +1753,7 @@
         '<div class="pnl-cuenta-acc">' +
         '<button type="button" class="pnl-btn sec" data-salon="password">' + ico("key-round") + "Cambiar contraseña</button>" +
         '<button type="button" class="pnl-btn sec" data-salon="salir">' + ico("log-out") + "Cerrar sesión</button>" +
-        (cuenta.soporte ? '<a class="pnl-btn sec" target="_blank" rel="noopener" href="https://wa.me/' + esc(cuenta.soporte) + "?text=" + encodeURIComponent("Hola! Tengo una consulta sobre el panel de " + m.nombre) + '">' + ico("message-circle") + "Ayuda por WhatsApp</a>" : "") +
+        (cuenta.soporte ? '<a class="pnl-btn wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(cuenta.soporte) + "?text=" + encodeURIComponent("Hola! Tengo una consulta sobre el panel de " + m.nombre) + '">Ayuda por WhatsApp</a>" : "") +
         "</div></section>";
     } else {
       h +=
